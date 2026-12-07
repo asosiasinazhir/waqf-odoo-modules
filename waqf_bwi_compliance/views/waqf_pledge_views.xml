@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_waqf_pledge_form_bwi_qr" model="ir.ui.view">
+        <field name="name">waqf.pledge.form.bwi.qr</field>
+        <field name="model">waqf.pledge</field>
+        <field name="inherit_id" ref="waqf_core.view_waqf_pledge_form"/>
+        <field name="arch" type="xml">
+            <page name="audit_log" position="inside">
+                <group string="Verifikasi QR Publik &amp; Portal Wakif">
+                    <group>
+                        <field name="verification_token" readonly="1"/>
+                        <field name="verification_url" widget="url" readonly="1"/>
+                    </group>
+                    <group>
+                        <field name="verification_hash" readonly="1"/>
+                        <button name="action_regenerate_verification_token"
+                                type="object"
+                                string="Buat Ulang Token QR"
+                                class="btn-outline-secondary"
+                                groups="waqf_core.group_waqf_manager"/>
+                    </group>
+                </group>
+            </page>
+        </field>
+    </record>
+</odoo>

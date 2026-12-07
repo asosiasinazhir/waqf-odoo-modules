@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_waqf_investment_list" model="ir.ui.view">
+        <field name="name">waqf.investment.list</field>
+        <field name="model">waqf.investment</field>
+        <field name="arch" type="xml">
+            <list string="Portofolio Investasi Wakaf">
+                <field name="name"/>
+                <field name="title"/>
+                <field name="instrument_type"/>
+                <field name="lks_pwu_id"/>
+                <field name="placement_date"/>
+                <field name="maturity_date"/>
+                <field name="principal_amount" widget="monetary" sum="Total Pokok"/>
+                <field name="total_yield_realized" widget="monetary" sum="Total Hasil"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="state" widget="badge"
+                       decoration-info="state in ('draft', 'approved')"
+                       decoration-success="state == 'active'"
+                       decoration-warning="state == 'matured'"
+                       decoration-muted="state == 'redeemed'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_waqf_investment_form" model="ir.ui.view">
+        <field name="name">waqf.investment.form</field>
+        <field name="model">waqf.investment</field>
+        <field name="arch" type="xml">
+            <form string="Portofolio Investasi Wakaf Produktif">
+                <header>
+                    <button name="action_approve" string="1. Setujui Komite"
+                            type="object" class="oe_highlight"
+                            invisible="state != 'draft'"
+                            groups="waqf_core.group_waqf_manager"/>
+                    <button name="action_activate" string="2. Tempatkan &amp; Jurnal"
+                            type="object" class="oe_highlight btn-success"
+                            invisible="state != 'approved'"
+                            groups="waqf_core.group_waqf_manager"/>
+                    <button name="action_mark_matured" string="Tandai Jatuh Tempo"
+                            type="object"
+                            invisible="state != 'active'"/>
+                    <button name="action_redeem" string="3. Cairkan Pokok ke LKS-PWU"
+                            type="object" class="oe_highlight"
+                            invisible="state not in ('active', 'matured')"
+                            groups="waqf_core.group_waqf_manager"/>
+                    <button name="action_cancel" string="Batalkan"
+                            type="object"
+                            invisible="state not in ('draft', 'approved')"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,approved,active,matured,redeemed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_yields" type="object" class="oe_stat_button" icon="fa-line-chart">
+                            <field name="yield_count" widget="statinfo" string="Imbal Hasil"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name" string="Nomor Portofolio"/>
+                        <h2><field name="name" readonly="1"/></h2>
+                        <label for="title" string="Nama Instrumen Investasi"/>
+                        <h1><field name="title" readonly="state not in ('draft', 'approved')"/></h1>
+                    </div>
+                    <group>
+                        <group string="Instrumen &amp; Kepatuhan Syariah">
+                            <field name="instrument_type" readonly="state not in ('draft', 'approved')"/>
+                            <field name="lks_pwu_id" readonly="state not in ('draft', 'approved')"/>
+                            <field name="issuer_name"/>
+                            <field name="isin_series_code"/>
+                            <field name="shariah_compliance_status"/>
+                            <field name="waqf_nature"/>
+                            <field name="is_insured_lps"/>
+                        </group>
+                        <group string="Nilai Pokok &amp; Jangka Waktu">
+                            <field name="currency_id" invisible="1"/>
+                            <field name="principal_amount" widget="monetary" readonly="state not in ('draft', 'approved')"/>
+                            <field name="expected_yield_rate"/>
+                            <field name="total_yield_realized" widget="monetary"/>
+                            <field name="placement_date" readonly="state not in ('draft', 'approved')"/>
+                            <field name="maturity_date"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Riwayat Imbal Hasil / Kupon" name="yields">
+                            <field name="yield_ids" readonly="1">
+                                <list string="Imbal Hasil">
+                                    <field name="name"/>
+                                    <field name="date"/>
+                                    <field name="yield_type"/>
+                                    <field name="gross_amount" widget="monetary"/>
+                                    <field name="net_amount" widget="monetary"/>
+                                    <field name="currency_id" column_invisible="True"/>
+                                    <field name="state" widget="badge"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="AIW Sumber &amp; Akuntansi" name="accounting">
+                            <group>
+                                <group>
+                                    <field name="cash_journal_id" readonly="placement_move_id"/>
+                                    <field name="investment_account_id" readonly="placement_move_id"/>
+                                </group>
+                                <group>
+                                    <field name="placement_move_id" readonly="1"/>
+                                    <field name="redemption_move_id" readonly="1"/>
+                                </group>
+                            </group>
+                            <field name="pledge_ids"/>
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_waqf_investment_search" model="ir.ui.view">
+        <field name="name">waqf.investment.search</field>
+        <field name="model">waqf.investment</field>
+        <field name="arch" type="xml">
+            <search string="Cari Portofolio Investasi">
+                <field name="name"/>
+                <field name="title"/>
+                <field name="isin_series_code"/>
+                <filter string="Aktif" name="filter_active" domain="[('state', '=', 'active')]"/>
+                <filter string="CWLS" name="filter_cwls" domain="[('instrument_type', '=', 'cwls')]"/>
+                <group name="group_by">
+                    <filter string="Jenis Instrumen" name="group_type" context="{'group_by': 'instrument_type'}"/>
+                    <filter string="LKS-PWU" name="group_lks" context="{'group_by': 'lks_pwu_id'}"/>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_waqf_investment" model="ir.actions.act_window">
+        <field name="name">Portofolio Investasi (CWLS / Sukuk)</field>
+        <field name="res_model">waqf.investment</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_waqf_investment_search"/>
+    </record>
+</odoo>

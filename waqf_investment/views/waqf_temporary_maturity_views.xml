@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_waqf_temporary_maturity_list" model="ir.ui.view">
+        <field name="name">waqf.temporary.maturity.list</field>
+        <field name="model">waqf.temporary.maturity</field>
+        <field name="arch" type="xml">
+            <list string="Jatuh Tempo Wakaf Berjangka">
+                <field name="name"/>
+                <field name="pledge_id"/>
+                <field name="partner_id"/>
+                <field name="return_date"/>
+                <field name="principal_amount" widget="monetary"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'verified'"
+                       decoration-success="state in ('returned', 'rolled_over')"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_waqf_temporary_maturity_form" model="ir.ui.view">
+        <field name="name">waqf.temporary.maturity.form</field>
+        <field name="model">waqf.temporary.maturity</field>
+        <field name="arch" type="xml">
+            <form string="Penyelesaian Jatuh Tempo Wakaf Temporer">
+                <header>
+                    <button name="action_verify" string="1. Verifikasi Jatuh Tempo"
+                            type="object" class="oe_highlight"
+                            invisible="state != 'draft'"
+                            groups="waqf_core.group_waqf_legal,waqf_core.group_waqf_manager"/>
+                    <button name="action_return_principal" string="2a. Kembalikan Pokok ke Wakif"
+                            type="object" class="oe_highlight btn-primary"
+                            invisible="state != 'verified'"
+                            groups="waqf_core.group_waqf_manager"/>
+                    <button name="action_rollover_perpetual" string="2b. Konversi Wakaf Abadi"
+                            type="object" class="btn-success"
+                            invisible="state != 'verified'"
+                            groups="waqf_core.group_waqf_manager"/>
+                    <button name="action_cancel" string="Batalkan"
+                            type="object"
+                            invisible="state not in ('draft', 'verified')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,verified,returned,rolled_over"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_move" type="object" class="oe_stat_button"
+                                icon="fa-book" invisible="not move_id">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_text">Entri Jurnal</span>
+                                <span class="o_stat_value">PSAK 412</span>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name" string="Nomor Penyelesaian"/>
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Rujukan AIW &amp; Penerima">
+                            <field name="pledge_id" readonly="state in ('returned', 'rolled_over')"/>
+                            <field name="partner_id"/>
+                            <field name="recipient_type" readonly="state in ('returned', 'rolled_over')"/>
+                            <field name="recipient_name" readonly="state in ('returned', 'rolled_over')"/>
+                            <field name="heir_legal_doc" invisible="recipient_type != 'heir'"/>
+                        </group>
+                        <group string="Nilai &amp; Akuntansi">
+                            <field name="currency_id" invisible="1"/>
+                            <field name="return_date" readonly="state in ('returned', 'rolled_over')"/>
+                            <field name="principal_amount" widget="monetary" readonly="state in ('returned', 'rolled_over')"/>
+                            <field name="journal_id" readonly="move_id"/>
+                            <field name="liability_account_id" readonly="move_id"/>
+                            <field name="move_id" readonly="1"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <field name="notes"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_waqf_temporary_maturity" model="ir.actions.act_window">
+        <field name="name">Jatuh Tempo Wakaf Temporer</field>
+        <field name="res_model">waqf.temporary.maturity</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

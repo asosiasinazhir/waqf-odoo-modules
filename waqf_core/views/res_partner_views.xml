@@ -17,16 +17,20 @@
                 </button>
             </div>
 
+            <xpath expr="//field[@name='category_id']" position="after">
+                <field name="is_wakif"/>
+            </xpath>
+
             <!-- Page for Waqif Details in Notebook -->
             <notebook position="inside">
                 <page string="Profil Wakif &amp; KYC" name="waqf_profile" invisible="not is_wakif">
                     <group>
                         <group string="Klasifikasi &amp; Identitas">
-                            <field name="is_wakif"/>
                             <field name="wakif_type" required="is_wakif"/>
                             <field name="nik" invisible="wakif_type != 'individual'"/>
                             <field name="nib" invisible="wakif_type != 'institution'"/>
                             <field name="npwp"/>
+                            <field name="waqf_currency_id" invisible="1"/>
                             <field name="total_waqf_amount" widget="monetary"/>
                         </group>
                         <group string="Kepatuhan KYC (SKKNI BWI)">
@@ -75,7 +79,7 @@
                        decoration-danger="kyc_status == 'rejected'"/>
                 <field name="waqf_pledge_count" string="Jumlah AIW"/>
                 <field name="total_waqf_amount" widget="monetary" sum="Total"/>
-                <field name="currency_id" column_invisible="True"/>
+                <field name="waqf_currency_id" column_invisible="True"/>
             </list>
         </field>
     </record>

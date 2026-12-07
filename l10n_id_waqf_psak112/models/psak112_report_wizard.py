@@ -41,7 +41,7 @@ class WaqfPsak112ReportWizard(models.TransientModel):
         readonly=True,
     )
 
-    def _get_category_balance(self, category_code, date_limit, cumulative=True):
+    def _get_category_balance(self, category_code, date_limit, cumulative=True, strict_before=False):
         """Menghitung saldo akun per kategori PSAK 112."""
         domain = [
             ("account_id.psak112_category", "=", category_code),
@@ -49,7 +49,8 @@ class WaqfPsak112ReportWizard(models.TransientModel):
             ("move_id.state", "=", "posted"),
         ]
         if cumulative:
-            domain.append(("date", "<=", date_limit))
+            op = "<" if strict_before else "<="
+            domain.append(("date", op, date_limit))
         else:
             domain.extend([("date", ">=", self.date_from), ("date", "<=", date_limit)])
 
@@ -88,9 +89,18 @@ class WaqfPsak112ReportWizard(models.TransientModel):
             liab_temporer = self._get_category_balance("liability_temporary_due", self.date_to)
             total_liabilitas = liab_pendek + liab_temporer
 
-            neto_permanen = self._get_category_balance("net_asset_permanent", self.date_to)
-            neto_temporer = self._get_category_balance("net_asset_temporary", self.date_to)
-            neto_tidak_terikat = self._get_category_balance("net_asset_unrestricted", self.date_to)
+            neto_permanen = (
+                self._get_category_balance("net_asset_permanent", self.date_to)
+                + self._get_category_balance("receipt_waqf_cash_permanent", self.date_to)
+                + self._get_category_balance("receipt_waqf_noncash", self.date_to)
+            )
+            neto_temporer = (
+                self._get_category_balance("net_asset_temporary", self.date_to)
+                + self._get_category_balance("receipt_waqf_cash_temporary", self.date_to)
+            )
+            neto_tidak_terikat = self.env["account.move"]._get_unrestricted_surplus_balance(
+                self.company_id, self.date_to
+            )
             total_aset_neto = neto_permanen + neto_temporer + neto_tidak_terikat
 
             data["position"] = {
@@ -158,18 +168,25 @@ class WaqfPsak112ReportWizard(models.TransientModel):
         elif self.report_type == "cash_flow":
             # 4. Laporan Arus Kas
             kas_terima_permanen = self._get_category_balance("receipt_waqf_cash_permanent", self.date_to, cumulative=False)
-            kas_terima_temporer = self._get_category_balance("receipt_waqf_cash_temporary", self.date_to, cumulative=False)
+            kas_terima_temporer = (
+                self._get_category_balance("receipt_waqf_cash_temporary", self.date_to, cumulative=False)
+                + self._get_category_balance("liability_temporary_due", self.date_to, cumulative=False)
+            )
             kas_hasil_kelola = self._get_category_balance("revenue_yield", self.date_to, cumulative=False)
 
             kas_salur = self._get_category_balance("expense_distribution", self.date_to, cumulative=False)
             kas_hak_nazhir = self._get_category_balance("expense_nazhir_share", self.date_to, cumulative=False)
             kas_beban_kelola = self._get_category_balance("expense_management", self.date_to, cumulative=False)
+            kas_operasional_total = kas_hak_nazhir + kas_beban_kelola
 
-            arus_kas_operasi = kas_hasil_kelola - (kas_salur + kas_hak_nazhir + kas_beban_kelola)
+            arus_kas_operasi = kas_hasil_kelola - (kas_salur + kas_operasional_total)
+            arus_kas_investasi = -self._get_category_balance("asset_investment", self.date_to, cumulative=False)
             arus_kas_wakaf = kas_terima_permanen + kas_terima_temporer
-            kenaikan_bersih_kas = arus_kas_operasi + arus_kas_wakaf
+            kenaikan_bersih_kas = arus_kas_operasi + arus_kas_investasi + arus_kas_wakaf
 
-            saldo_awal_kas = self._get_category_balance("asset_cash_waqf", self.date_from)
+            saldo_awal_kas = self._get_category_balance(
+                "asset_cash_waqf", self.date_from, cumulative=True, strict_before=True
+            )
             saldo_akhir_kas = saldo_awal_kas + kenaikan_bersih_kas
 
             data["cash_flow"] = {
@@ -179,7 +196,9 @@ class WaqfPsak112ReportWizard(models.TransientModel):
                 "kas_salur": kas_salur,
                 "kas_hak_nazhir": kas_hak_nazhir,
                 "kas_beban_kelola": kas_beban_kelola,
+                "kas_operasional_total": kas_operasional_total,
                 "arus_kas_operasi": arus_kas_operasi,
+                "arus_kas_investasi": arus_kas_investasi,
                 "arus_kas_wakaf": arus_kas_wakaf,
                 "kenaikan_bersih_kas": kenaikan_bersih_kas,
                 "saldo_awal_kas": saldo_awal_kas,
@@ -209,17 +228,27 @@ class WaqfPsak112ReportWizard(models.TransientModel):
         raw_data = wizard.get_report_data()
         currency = wizard.currency_id
 
-        # Hitung KPI Utama
+        # Hitung KPI Utama (konsisten dengan Neraca)
         kas = wizard._get_category_balance("asset_cash_waqf", d_to)
+        piutang = wizard._get_category_balance("asset_receivable", d_to)
         inv = wizard._get_category_balance("asset_investment", d_to)
         tanah = wizard._get_category_balance("asset_land", d_to)
         bld = wizard._get_category_balance("asset_building", d_to)
         dep = wizard._get_category_balance("asset_accum_depr", d_to)
-        total_aset = kas + inv + tanah + bld - abs(dep)
+        total_aset = kas + piutang + inv + tanah + bld - abs(dep)
 
-        net_perm = wizard._get_category_balance("net_asset_permanent", d_to)
-        net_temp = wizard._get_category_balance("net_asset_temporary", d_to)
-        net_unrest = wizard._get_category_balance("net_asset_unrestricted", d_to)
+        net_perm = (
+            wizard._get_category_balance("net_asset_permanent", d_to)
+            + wizard._get_category_balance("receipt_waqf_cash_permanent", d_to)
+            + wizard._get_category_balance("receipt_waqf_noncash", d_to)
+        )
+        net_temp = (
+            wizard._get_category_balance("net_asset_temporary", d_to)
+            + wizard._get_category_balance("receipt_waqf_cash_temporary", d_to)
+        )
+        net_unrest = self.env["account.move"]._get_unrestricted_surplus_balance(
+            wizard.company_id, d_to
+        )
 
         # Hitung rasio hak nazhir periode berjalan
         gross_yield = wizard._get_category_balance("revenue_yield", d_to, cumulative=False)

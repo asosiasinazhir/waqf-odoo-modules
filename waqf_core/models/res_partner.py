@@ -72,13 +72,23 @@ class ResPartner(models.Model):
         string="Jumlah Ikrar Wakaf",
         compute="_compute_waqf_pledge_count",
     )
+    waqf_currency_id = fields.Many2one(
+        comodel_name="res.currency",
+        string="Mata Uang Wakaf",
+        compute="_compute_waqf_currency_id",
+    )
     total_waqf_amount = fields.Monetary(
         string="Total Akumulasi Wakaf Uang",
         compute="_compute_total_waqf_amount",
-        currency_field="currency_id",
+        currency_field="waqf_currency_id",
     )
 
-    @api.constrains("nik")
+    @api.depends("company_id")
+    def _compute_waqf_currency_id(self):
+        for partner in self:
+            partner.waqf_currency_id = partner.company_id.currency_id or self.env.company.currency_id
+
+    @api.constrains("nik", "is_wakif", "wakif_type")
     def _check_nik_format(self):
         for partner in self:
             if partner.is_wakif and partner.wakif_type == "individual" and partner.nik:

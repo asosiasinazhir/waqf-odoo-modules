@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_waqf_investment_root"
+              name="Wakaf Uang &amp; Investasi"
+              parent="waqf_core.menu_waqf_root"
+              sequence="15"/>
+
+    <menuitem id="menu_waqf_cash_receipt"
+              name="Penerimaan &amp; Rekonsiliasi SWU"
+              parent="menu_waqf_investment_root"
+              action="action_waqf_cash_receipt"
+              sequence="10"/>
+
+    <menuitem id="menu_waqf_investment_portfolio"
+              name="Portofolio Investasi (CWLS / Sukuk)"
+              parent="menu_waqf_investment_root"
+              action="action_waqf_investment"
+              sequence="20"/>
+
+    <menuitem id="menu_waqf_investment_yield"
+              name="Imbal Hasil Pengelolaan"
+              parent="menu_waqf_investment_root"
+              action="action_waqf_investment_yield"
+              sequence="30"/>
+
+    <menuitem id="menu_waqf_temporary_maturity"
+              name="Jatuh Tempo Wakaf Temporer"
+              parent="menu_waqf_investment_root"
+              action="action_waqf_temporary_maturity"
+              sequence="40"/>
+
+    <menuitem id="menu_waqf_lks_pwu"
+              name="LKS-PWU (Bank Syariah)"
+              parent="waqf_core.menu_waqf_configuration"
+              action="action_waqf_lks_pwu"
+              sequence="15"/>
+</odoo>

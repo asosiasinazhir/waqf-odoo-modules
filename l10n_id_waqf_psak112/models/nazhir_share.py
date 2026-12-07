@@ -169,6 +169,12 @@ class WaqfNazhirShare(models.Model):
         for rec in self:
             rec.surplus_for_mauquf_alaih = rec.net_yield - rec.actual_nazhir_share
 
+    @api.constrains("date_from", "date_to")
+    def _check_date_range(self):
+        for rec in self:
+            if rec.date_from and rec.date_to and rec.date_from > rec.date_to:
+                raise ValidationError(_("Tanggal Awal Periode tidak boleh lebih besar dari Tanggal Akhir Periode."))
+
     @api.constrains("actual_nazhir_share", "net_yield")
     def _check_nazhir_share_limit(self):
         """
@@ -208,6 +214,8 @@ class WaqfNazhirShare(models.Model):
     def action_fetch_financial_data(self):
         """Menghitung otomatis pendapatan dan beban dari jurnal terposting di periode yang dipilih."""
         self.ensure_one()
+        if self.state not in ("draft", "calculated"):
+            raise UserError(_("Penarikan data keuangan hanya dapat dilakukan pada status Draf atau Dihitung."))
         domain = [
             ("move_id.state", "=", "posted"),
             ("date", ">=", self.date_from),
@@ -236,12 +244,19 @@ class WaqfNazhirShare(models.Model):
 
     def action_verify(self):
         self.ensure_one()
+        if self.state != "calculated":
+            raise UserError(_("Verifikasi hanya dapat dilakukan setelah hasil pengelolaan dihitung."))
         self._check_nazhir_share_limit()
         self.write({"state": "verified"})
 
     def action_post_journal(self):
         """Membuat jurnal pengakuan hak nazhir (Beban Hak Nazhir pada Utang/Titipan Nazhir)."""
         self.ensure_one()
+        if self.state != "verified":
+            raise UserError(_("Hanya perhitungan yang telah diverifikasi yang dapat diposting ke jurnal."))
+        if self.move_id:
+            raise UserError(_("Entri jurnal sudah pernah dibentuk untuk perhitungan ini (%s).") % self.move_id.name)
+        self._check_nazhir_share_limit()
         if not self.journal_id or not self.nazhir_expense_account_id or not self.nazhir_payable_account_id:
             raise UserError(
                 _("Silakan lengkapi Jurnal, Akun Beban Imbalan Nazhir, dan Akun Utang Nazhir terlebih dahulu.")
@@ -253,18 +268,21 @@ class WaqfNazhirShare(models.Model):
             "journal_id": self.journal_id.id,
             "date": self.date_to,
             "ref": _("Alokasi Hak Nazhir UU 41/2004 - %s") % self.name,
+            "company_id": self.company_id.id,
             "line_ids": [
                 (0, 0, {
                     "account_id": self.nazhir_expense_account_id.id,
                     "name": _("Alokasi Hak Nazhir (Maks 10%%) - %s") % self.name,
                     "debit": self.actual_nazhir_share,
                     "credit": 0.0,
+                    "company_id": self.company_id.id,
                 }),
                 (0, 0, {
                     "account_id": self.nazhir_payable_account_id.id,
                     "name": _("Utang / Titipan Imbalan Nazhir - %s") % self.name,
                     "debit": 0.0,
                     "credit": self.actual_nazhir_share,
+                    "company_id": self.company_id.id,
                 }),
             ],
         }
@@ -277,7 +295,19 @@ class WaqfNazhirShare(models.Model):
         self.message_post(body=_("Entri jurnal pengakuan hak nazhir berhasil diposting: %s") % move.name)
 
     def action_draft(self):
-        self.write({"state": "draft"})
+        for rec in self:
+            if rec.state == "posted":
+                raise UserError(_("Perhitungan hak nazhir yang sudah dijurnal tidak dapat dikembalikan ke Draf."))
+            rec.write({"state": "draft"})
 
     def action_cancel(self):
-        self.write({"state": "cancel"})
+        for rec in self:
+            if rec.state == "posted":
+                raise UserError(_("Perhitungan hak nazhir yang sudah dijurnal tidak dapat dibatalkan."))
+            rec.write({"state": "cancel"})
+
+    @api.ondelete(at_uninstall=False)
+    def _unlink_except_posted(self):
+        for rec in self:
+            if rec.state == "posted":
+                raise UserError(_("Perhitungan hak nazhir (%s) yang sudah dijurnal tidak dapat dihapus.") % rec.name)

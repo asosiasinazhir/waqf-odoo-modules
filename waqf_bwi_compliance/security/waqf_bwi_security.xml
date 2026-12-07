@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="waqf_nazhir_registration_comp_rule" model="ir.rule">
+        <field name="name">Waqf Nazhir Registration Multi-Company</field>
+        <field name="model_id" ref="model_waqf_nazhir_registration"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="waqf_nazhir_competency_comp_rule" model="ir.rule">
+        <field name="name">Waqf Nazhir Competency Multi-Company</field>
+        <field name="model_id" ref="model_waqf_nazhir_competency"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="waqf_bwi_report_comp_rule" model="ir.rule">
+        <field name="name">Waqf BWI Report Multi-Company</field>
+        <field name="model_id" ref="model_waqf_bwi_report"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <!-- Portal rule: Wakif hanya bisa melihat AIW/APAIW miliknya sendiri -->
+    <record id="waqf_pledge_portal_rule" model="ir.rule">
+        <field name="name">Waqf Pledge Portal Rule (Own Pledges)</field>
+        <field name="model_id" ref="waqf_core.model_waqf_pledge"/>
+        <field name="domain_force">[('partner_id', '=', user.partner_id.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+</odoo>

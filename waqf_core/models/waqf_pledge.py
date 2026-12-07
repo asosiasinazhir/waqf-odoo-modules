@@ -314,6 +314,8 @@ class WaqfPledge(models.Model):
     # Workflow Actions
     def action_verify_legal(self):
         self.ensure_one()
+        if self.state != "draft":
+            raise ValidationError(_("Verifikasi legalitas hanya dapat dilakukan pada dokumen berstatus Draf."))
         if not self.partner_id:
             raise ValidationError(_("Data Wakif wajib dilengkapi sebelum verifikasi legal."))
         self.write({
@@ -336,6 +338,8 @@ class WaqfPledge(models.Model):
 
     def action_issue_aiw(self):
         self.ensure_one()
+        if self.state != "approved_nazhir":
+            raise ValidationError(_("Penerbitan AIW/APAIW hanya dapat dilakukan setelah disetujui Pimpinan Nazhir."))
         if not self.document_number:
             raise ValidationError(
                 _("Nomor resmi Akta Ikrar Wakaf (PPAIW) wajib diisi sebelum status diubah menjadi Terbit.")
@@ -347,7 +351,23 @@ class WaqfPledge(models.Model):
         self.message_post(body=_("Akta Ikrar Wakaf (Nomor: %s) resmi diterbitkan.") % self.document_number)
 
     def action_draft(self):
-        self.write({"state": "draft"})
+        for rec in self:
+            if rec.state != "cancel":
+                raise ValidationError(_("Hanya ikrar wakaf yang dibatalkan yang dapat dikembalikan ke Draf."))
+            rec.write({"state": "draft"})
 
     def action_cancel(self):
-        self.write({"state": "cancel"})
+        for rec in self:
+            if rec.state == "issued":
+                raise ValidationError(
+                    _("Akta Ikrar Wakaf yang sudah terbit dilindungi UU No. 41 Tahun 2004 Pasal 40 dan tidak dapat dibatalkan.")
+                )
+            rec.write({"state": "cancel"})
+
+    @api.ondelete(at_uninstall=False)
+    def _unlink_except_issued(self):
+        for rec in self:
+            if rec.state == "issued":
+                raise ValidationError(
+                    _("Akta Ikrar Wakaf (%s) yang sudah terbit tidak dapat dihapus dari sistem.") % rec.name
+                )

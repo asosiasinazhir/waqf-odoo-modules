@@ -44,67 +44,67 @@
                                 <tr class="table-secondary"><th colspan="2">ASET</th></tr>
                                 <tr>
                                     <td style="padding-left: 20px;">Kas &amp; Setara Kas Wakaf (LKS-PWU)</td>
-                                    <td class="text-end"><span t-esc="wizard.currency_id.format(p['kas_wakaf'])"/></td>
+                                    <td class="text-end"><span t-out="wizard.currency_id.format(p['kas_wakaf'])"/></td>
                                 </tr>
                                 <tr>
                                     <td style="padding-left: 20px;">Piutang Bagi Hasil &amp; Pengelolaan</td>
-                                    <td class="text-end"><span t-esc="wizard.currency_id.format(p['piutang'])"/></td>
+                                    <td class="text-end"><span t-out="wizard.currency_id.format(p['piutang'])"/></td>
                                 </tr>
                                 <tr>
                                     <td style="padding-left: 20px;">Investasi Portofolio Wakaf (Sukuk/CWLS/Saham Syariah)</td>
-                                    <td class="text-end"><span t-esc="wizard.currency_id.format(p['investasi'])"/></td>
+                                    <td class="text-end"><span t-out="wizard.currency_id.format(p['investasi'])"/></td>
                                 </tr>
                                 <tr>
                                     <td style="padding-left: 20px;">Aset Tetap Wakaf - Tanah</td>
-                                    <td class="text-end"><span t-esc="wizard.currency_id.format(p['tanah'])"/></td>
+                                    <td class="text-end"><span t-out="wizard.currency_id.format(p['tanah'])"/></td>
                                 </tr>
                                 <tr>
                                     <td style="padding-left: 20px;">Aset Tetap Wakaf - Bangunan &amp; Sarana Fisik</td>
-                                    <td class="text-end"><span t-esc="wizard.currency_id.format(p['bangunan'])"/></td>
+                                    <td class="text-end"><span t-out="wizard.currency_id.format(p['bangunan'])"/></td>
                                 </tr>
                                 <tr>
                                     <td style="padding-left: 20px;">Akumulasi Penyusutan Bangunan</td>
-                                    <td class="text-end">(<span t-esc="wizard.currency_id.format(p['penyusutan'])"/>)</td>
+                                    <td class="text-end">(<span t-out="wizard.currency_id.format(p['penyusutan'])"/>)</td>
                                 </tr>
                                 <tr style="font-weight: bold; background-color: #e8f5e9;">
                                     <td>TOTAL ASET WAKAF</td>
-                                    <td class="text-end"><span t-esc="wizard.currency_id.format(p['total_aset'])"/></td>
+                                    <td class="text-end"><span t-out="wizard.currency_id.format(p['total_aset'])"/></td>
                                 </tr>
 
                                 <tr class="table-secondary"><th colspan="2">LIABILITAS</th></tr>
                                 <tr>
                                     <td style="padding-left: 20px;">Liabilitas Jangka Pendek Pengelolaan</td>
-                                    <td class="text-end"><span t-esc="wizard.currency_id.format(p['liab_pendek'])"/></td>
+                                    <td class="text-end"><span t-out="wizard.currency_id.format(p['liab_pendek'])"/></td>
                                 </tr>
                                 <tr>
                                     <td style="padding-left: 20px;">Liabilitas Pengembalian Pokok Wakaf Berjangka</td>
-                                    <td class="text-end"><span t-esc="wizard.currency_id.format(p['liab_temporer'])"/></td>
+                                    <td class="text-end"><span t-out="wizard.currency_id.format(p['liab_temporer'])"/></td>
                                 </tr>
                                 <tr style="font-weight: bold;">
                                     <td>TOTAL LIABILITAS</td>
-                                    <td class="text-end"><span t-esc="wizard.currency_id.format(p['total_liabilitas'])"/></td>
+                                    <td class="text-end"><span t-out="wizard.currency_id.format(p['total_liabilitas'])"/></td>
                                 </tr>
 
                                 <tr class="table-secondary"><th colspan="2">ASET NETO (PSAK 112)</th></tr>
                                 <tr>
                                     <td style="padding-left: 20px;">Aset Neto Terikat Permanen (Pokok Wakaf Abadi)</td>
-                                    <td class="text-end"><span t-esc="wizard.currency_id.format(p['neto_permanen'])"/></td>
+                                    <td class="text-end"><span t-out="wizard.currency_id.format(p['neto_permanen'])"/></td>
                                 </tr>
                                 <tr>
                                     <td style="padding-left: 20px;">Aset Neto Terikat Temporer (Pokok Wakaf Berjangka)</td>
-                                    <td class="text-end"><span t-esc="wizard.currency_id.format(p['neto_temporer'])"/></td>
+                                    <td class="text-end"><span t-out="wizard.currency_id.format(p['neto_temporer'])"/></td>
                                 </tr>
                                 <tr>
                                     <td style="padding-left: 20px;">Aset Neto Tidak Terikat (Akumulasi Surplus Belum Disalurkan)</td>
-                                    <td class="text-end"><span t-esc="wizard.currency_id.format(p['neto_tidak_terikat'])"/></td>
+                                    <td class="text-end"><span t-out="wizard.currency_id.format(p['neto_tidak_terikat'])"/></td>
                                 </tr>
                                 <tr style="font-weight: bold; background-color: #e8f5e9;">
                                     <td>TOTAL ASET NETO</td>
-                                    <td class="text-end"><span t-esc="wizard.currency_id.format(p['total_aset_neto'])"/></td>
+                                    <td class="text-end"><span t-out="wizard.currency_id.format(p['total_aset_neto'])"/></td>
                                 </tr>
                                 <tr style="font-weight: bold; background-color: #d4edda; font-size: 12px;">
                                     <td>TOTAL LIABILITAS DAN ASET NETO</td>
-                                    <td class="text-end"><span t-esc="wizard.currency_id.format(p['total_liab_neto'])"/></td>
+                                    <td class="text-end"><span t-out="wizard.currency_id.format(p['total_liab_neto'])"/></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -126,37 +126,37 @@
                                 <tr>
                                     <td style="padding-left: 20px;">Wakaf Uang Abadi / Muabbad</td>
                                     <td>Permanen</td>
-                                    <td class="text-end"><span t-esc="wizard.currency_id.format(ad['cash_permanent'])"/></td>
+                                    <td class="text-end"><span t-out="wizard.currency_id.format(ad['cash_permanent'])"/></td>
                                 </tr>
                                 <tr>
                                     <td style="padding-left: 20px;">Wakaf Uang Berjangka / Muaqqat</td>
                                     <td>Temporer</td>
-                                    <td class="text-end"><span t-esc="wizard.currency_id.format(ad['cash_temporary'])"/></td>
+                                    <td class="text-end"><span t-out="wizard.currency_id.format(ad['cash_temporary'])"/></td>
                                 </tr>
 
                                 <tr class="table-secondary"><th colspan="3">B. BENDA TIDAK BERGERAK</th></tr>
                                 <tr>
                                     <td style="padding-left: 20px;">Tanah Wakaf Bersertifikat</td>
                                     <td>Permanen</td>
-                                    <td class="text-end"><span t-esc="wizard.currency_id.format(ad['immovable_land'])"/></td>
+                                    <td class="text-end"><span t-out="wizard.currency_id.format(ad['immovable_land'])"/></td>
                                 </tr>
                                 <tr>
                                     <td style="padding-left: 20px;">Bangunan, Masjid, Pesantren &amp; Ruko Produktif</td>
                                     <td>Permanen</td>
-                                    <td class="text-end"><span t-esc="wizard.currency_id.format(ad['immovable_building'])"/></td>
+                                    <td class="text-end"><span t-out="wizard.currency_id.format(ad['immovable_building'])"/></td>
                                 </tr>
 
                                 <tr class="table-secondary"><th colspan="3">C. BENDA BERGERAK SELAIN UANG</th></tr>
                                 <tr>
                                     <td style="padding-left: 20px;">Kendaraan, Mesin, HAKI &amp; Logam Mulia</td>
                                     <td>Permanen / Berjangka</td>
-                                    <td class="text-end"><span t-esc="wizard.currency_id.format(ad['movable_other'])"/></td>
+                                    <td class="text-end"><span t-out="wizard.currency_id.format(ad['movable_other'])"/></td>
                                 </tr>
 
                                 <tr style="font-weight: bold; background-color: #d4edda; font-size: 12px;">
                                     <td colspan="2">TOTAL KELOLAAN HARTA BENDA WAKAF</td>
                                     <td class="text-end">
-                                        <span t-esc="wizard.currency_id.format(ad['cash_permanent'] + ad['cash_temporary'] + ad['immovable_land'] + ad['immovable_building'] + ad['movable_other'])"/>
+                                        <span t-out="wizard.currency_id.format(ad['cash_permanent'] + ad['cash_temporary'] + ad['immovable_land'] + ad['immovable_building'] + ad['movable_other'])"/>
                                     </td>
                                 </tr>
                             </tbody>
@@ -177,46 +177,46 @@
                                 <tr class="table-secondary"><th colspan="2">PENERIMAAN WAKAF &amp; HASIL PENGELOLAAN</th></tr>
                                 <tr>
                                     <td style="padding-left: 20px;">Penerimaan Wakaf Uang Permanen</td>
-                                    <td class="text-end"><span t-esc="wizard.currency_id.format(act['terima_permanen'])"/></td>
+                                    <td class="text-end"><span t-out="wizard.currency_id.format(act['terima_permanen'])"/></td>
                                 </tr>
                                 <tr>
                                     <td style="padding-left: 20px;">Penerimaan Wakaf Uang Temporer</td>
-                                    <td class="text-end"><span t-esc="wizard.currency_id.format(act['terima_temporer'])"/></td>
+                                    <td class="text-end"><span t-out="wizard.currency_id.format(act['terima_temporer'])"/></td>
                                 </tr>
                                 <tr>
                                     <td style="padding-left: 20px;">Penerimaan Wakaf Harta Benda Selain Uang</td>
-                                    <td class="text-end"><span t-esc="wizard.currency_id.format(act['terima_nonkas'])"/></td>
+                                    <td class="text-end"><span t-out="wizard.currency_id.format(act['terima_nonkas'])"/></td>
                                 </tr>
                                 <tr>
                                     <td style="padding-left: 20px;">Hasil Pengelolaan &amp; Pengembangan Wakaf Produktif</td>
-                                    <td class="text-end"><span t-esc="wizard.currency_id.format(act['hasil_kelola'])"/></td>
+                                    <td class="text-end"><span t-out="wizard.currency_id.format(act['hasil_kelola'])"/></td>
                                 </tr>
                                 <tr style="font-weight: bold; background-color: #e8f5e9;">
                                     <td>TOTAL PENERIMAAN</td>
-                                    <td class="text-end"><span t-esc="wizard.currency_id.format(act['total_penerimaan'])"/></td>
+                                    <td class="text-end"><span t-out="wizard.currency_id.format(act['total_penerimaan'])"/></td>
                                 </tr>
 
                                 <tr class="table-secondary"><th colspan="2">PENGELUARAN &amp; PENYALURAN</th></tr>
                                 <tr>
                                     <td style="padding-left: 20px;">Bagian Hak Imbalan Nazhir (Maks 10% UU 41/2004)</td>
-                                    <td class="text-end"><span t-esc="wizard.currency_id.format(act['hak_nazhir'])"/></td>
+                                    <td class="text-end"><span t-out="wizard.currency_id.format(act['hak_nazhir'])"/></td>
                                 </tr>
                                 <tr>
                                     <td style="padding-left: 20px;">Beban Operasional Pengelolaan &amp; Pemeliharaan Aset</td>
-                                    <td class="text-end"><span t-esc="wizard.currency_id.format(act['beban_kelola'])"/></td>
+                                    <td class="text-end"><span t-out="wizard.currency_id.format(act['beban_kelola'])"/></td>
                                 </tr>
                                 <tr>
                                     <td style="padding-left: 20px;">Penyaluran Manfaat Wakaf kepada Mauquf 'Alaih</td>
-                                    <td class="text-end"><span t-esc="wizard.currency_id.format(act['beban_salur'])"/></td>
+                                    <td class="text-end"><span t-out="wizard.currency_id.format(act['beban_salur'])"/></td>
                                 </tr>
                                 <tr style="font-weight: bold; background-color: #ffebee;">
                                     <td>TOTAL PENGELUARAN &amp; PENYALURAN</td>
-                                    <td class="text-end"><span t-esc="wizard.currency_id.format(act['total_beban'])"/></td>
+                                    <td class="text-end"><span t-out="wizard.currency_id.format(act['total_beban'])"/></td>
                                 </tr>
 
                                 <tr style="font-weight: bold; background-color: #d4edda; font-size: 12px;">
                                     <td>KENAIKAN (PENURUNAN) ASET NETO PERIODE BERJALAN</td>
-                                    <td class="text-end"><span t-esc="wizard.currency_id.format(act['surplus_periode'])"/></td>
+                                    <td class="text-end"><span t-out="wizard.currency_id.format(act['surplus_periode'])"/></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -236,46 +236,52 @@
                                 <tr class="table-secondary"><th colspan="2">ARUS KAS DARI AKTIVITAS OPERASI &amp; PENYALURAN</th></tr>
                                 <tr>
                                     <td style="padding-left: 20px;">Kas Diterima dari Hasil Pengelolaan Wakaf Produktif</td>
-                                    <td class="text-end"><span t-esc="wizard.currency_id.format(cf['kas_hasil_kelola'])"/></td>
+                                    <td class="text-end"><span t-out="wizard.currency_id.format(cf['kas_hasil_kelola'])"/></td>
                                 </tr>
                                 <tr>
                                     <td style="padding-left: 20px;">Kas Disalurkan untuk Manfaat Wakaf (Mauquf 'Alaih)</td>
-                                    <td class="text-end">(<span t-esc="wizard.currency_id.format(cf['kas_salur'])"/>)</td>
+                                    <td class="text-end">(<span t-out="wizard.currency_id.format(cf['kas_salur'])"/>)</td>
                                 </tr>
                                 <tr>
                                     <td style="padding-left: 20px;">Kas Dibayarkan untuk Hak Nazhir &amp; Operasional</td>
-                                    <td class="text-end">(<span t-esc="wizard.currency_id.format(cf['kas_hak_nazhir'] + cf['kas_beban_kelola'])"/>)</td>
+                                    <td class="text-end">(<span t-out="wizard.currency_id.format(cf['kas_operasional_total'])"/>)</td>
                                 </tr>
                                 <tr style="font-weight: bold;">
                                     <td>Arus Kas Bersih dari Aktivitas Operasi</td>
-                                    <td class="text-end"><span t-esc="wizard.currency_id.format(cf['arus_kas_operasi'])"/></td>
+                                    <td class="text-end"><span t-out="wizard.currency_id.format(cf['arus_kas_operasi'])"/></td>
+                                </tr>
+
+                                <tr class="table-secondary"><th colspan="2">ARUS KAS DARI AKTIVITAS INVESTASI WAKAF</th></tr>
+                                <tr style="font-weight: bold;">
+                                    <td>Arus Kas Bersih dari Aktivitas Investasi (Penempatan / Pencairan)</td>
+                                    <td class="text-end"><span t-out="wizard.currency_id.format(cf['arus_kas_investasi'])"/></td>
                                 </tr>
 
                                 <tr class="table-secondary"><th colspan="2">ARUS KAS DARI PENERIMAAN POKOK WAKAF</th></tr>
                                 <tr>
                                     <td style="padding-left: 20px;">Penerimaan Kas Pokok Wakaf Permanen</td>
-                                    <td class="text-end"><span t-esc="wizard.currency_id.format(cf['kas_terima_permanen'])"/></td>
+                                    <td class="text-end"><span t-out="wizard.currency_id.format(cf['kas_terima_permanen'])"/></td>
                                 </tr>
                                 <tr>
                                     <td style="padding-left: 20px;">Penerimaan Kas Pokok Wakaf Temporer</td>
-                                    <td class="text-end"><span t-esc="wizard.currency_id.format(cf['kas_terima_temporer'])"/></td>
+                                    <td class="text-end"><span t-out="wizard.currency_id.format(cf['kas_terima_temporer'])"/></td>
                                 </tr>
                                 <tr style="font-weight: bold;">
                                     <td>Arus Kas Bersih dari Penerimaan Pokok Wakaf</td>
-                                    <td class="text-end"><span t-esc="wizard.currency_id.format(cf['arus_kas_wakaf'])"/></td>
+                                    <td class="text-end"><span t-out="wizard.currency_id.format(cf['arus_kas_wakaf'])"/></td>
                                 </tr>
 
                                 <tr style="font-weight: bold; background-color: #e8f5e9;">
                                     <td>KENAIKAN (PENURUNAN) BERSIH KAS DAN SETARA KAS</td>
-                                    <td class="text-end"><span t-esc="wizard.currency_id.format(cf['kenaikan_bersih_kas'])"/></td>
+                                    <td class="text-end"><span t-out="wizard.currency_id.format(cf['kenaikan_bersih_kas'])"/></td>
                                 </tr>
                                 <tr>
                                     <td>SALDO KAS DAN SETARA KAS AWAL PERIODE</td>
-                                    <td class="text-end"><span t-esc="wizard.currency_id.format(cf['saldo_awal_kas'])"/></td>
+                                    <td class="text-end"><span t-out="wizard.currency_id.format(cf['saldo_awal_kas'])"/></td>
                                 </tr>
                                 <tr style="font-weight: bold; background-color: #d4edda; font-size: 12px;">
                                     <td>SALDO KAS DAN SETARA KAS AKHIR PERIODE</td>
-                                    <td class="text-end"><span t-esc="wizard.currency_id.format(cf['saldo_akhir_kas'])"/></td>
+                                    <td class="text-end"><span t-out="wizard.currency_id.format(cf['saldo_akhir_kas'])"/></td>
                                 </tr>
                             </tbody>
                         </table>

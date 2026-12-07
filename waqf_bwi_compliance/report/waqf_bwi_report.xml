@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_waqf_bwi_document" model="ir.actions.report">
+        <field name="name">Cetak Laporan Berkala BWI (PDF)</field>
+        <field name="model">waqf.bwi.report</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">waqf_bwi_compliance.report_waqf_bwi_document</field>
+        <field name="report_file">waqf_bwi_compliance.report_waqf_bwi_document</field>
+        <field name="print_report_name">'Laporan_BWI_%s' % (object.name.replace('/', '_'))</field>
+        <field name="binding_model_id" ref="model_waqf_bwi_report"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

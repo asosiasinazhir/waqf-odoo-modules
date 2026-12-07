@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_waqf_swu_document">
+        <t t-call="web.basic_layout">
+            <t t-foreach="docs" t-as="o">
+                <div class="page" style="font-family: 'Times New Roman', Times, serif; color: #1f2937; padding: 24px; border: 3px double #1a5235;">
+                    <div class="text-center mb-3">
+                        <div style="font-size: 22px; font-weight: bold; color: #1a5235;">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+                        <h3 style="font-weight: bold; color: #1a5235; text-transform: uppercase; margin-top: 8px;">
+                            SERTIFIKAT WAKAF UANG (SWU) &amp; BUKTI REKONSILIASI
+                        </h3>
+                        <div style="font-size: 13px; font-weight: bold;">
+                            Nomor: <span t-field="o.name"/> | Tanggal: <span t-field="o.date" t-options='{"format": "dd MMMM yyyy"}'/>
+                        </div>
+                        <div style="font-size: 11px; color: #555;">
+                            LKS-PWU: <span t-out="o.lks_pwu_id.name"/> | SK Kemenag: <span t-out="o.lks_pwu_id.kemenag_sk_number or '-'"/>
+                        </div>
+                    </div>
+
+                    <table class="table table-sm table-bordered" style="font-size: 12px;">
+                        <tbody>
+                            <tr>
+                                <td style="width: 35%; font-weight: bold;">Nama Wakif</td>
+                                <td><span t-out="o.partner_id.name or '-'"/></td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: bold;">Sifat Jangka Waktu</td>
+                                <td><span t-field="o.waqf_nature"/></td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: bold;">Peruntukan Ikrar</td>
+                                <td><span t-out="o.allotment_purpose or '-'"/></td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: bold;">Nominal Pokok Wakaf (100% Utuh)</td>
+                                <td style="font-weight: bold; color: #1a5235;">
+                                    <span t-out="o.currency_id.format(o.gross_amount)"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: bold;">Potongan Biaya Gateway (MDR)</td>
+                                <td><span t-out="o.currency_id.format(o.mdr_fee_amount)"/> (Ditalangi Infak Operasional: <span t-out="o.currency_id.format(o.mdr_subsidy_amount)"/>)</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: bold;">Batch Settlement &amp; Hash SHA-256</td>
+                                <td style="font-family: monospace; font-size: 10px;">
+                                    Batch: <span t-out="o.batch_reference or '-'"/> | <span t-out="o.subledger_hash"/>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div style="background-color: #f0fdf4; border-left: 4px solid #15803d; padding: 8px; font-size: 11px; margin-top: 12px;">
+                        <strong>Jaminan Keutuhan Pokok Wakaf 100% (Standar ANI &amp; BWI):</strong><br/>
+                        Nazhir &amp; LKS-PWU menjamin penuh bahwa nilai pokok wakaf yang dibukukan sebesar 100% utuh sesuai ikrar Wakif tanpa pengurangan biaya transfer maupun MDR payment gateway.
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="ir_cron_check_maturing_investments" model="ir.cron">
+        <field name="name">Wakaf: Cek Jatuh Tempo Portofolio Investasi (30 Hari)</field>
+        <field name="model_id" ref="model_waqf_investment"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_check_maturing_investments()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+
+    <record id="ir_cron_notify_temporary_waqf_maturity" model="ir.cron">
+        <field name="name">Wakaf: Cek Jatuh Tempo Wakaf Berjangka / Temporer (60 Hari)</field>
+        <field name="model_id" ref="model_waqf_temporary_maturity"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_notify_temporary_maturity()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+</odoo>

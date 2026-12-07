@@ -52,21 +52,21 @@
                             <tr>
                                 <td style="font-weight: bold;">Akta Ikrar Wakaf (AIW)</td>
                                 <td>
-                                    <span t-esc="o.pledge_id.name or '-'"/>
-                                    <t t-if="o.pledge_id.document_number"> (No. Akta: <span t-esc="o.pledge_id.document_number"/>)</t>
+                                    <span t-out="o.pledge_id.name or '-'"/>
+                                    <t t-if="o.pledge_id.document_number"> (No. Akta: <span t-out="o.pledge_id.document_number"/>)</t>
                                 </td>
                             </tr>
                             <tr>
                                 <td style="font-weight: bold;">Wakif Pemberi Wakaf</td>
-                                <td><span t-esc="o.partner_id.name or '-'"/></td>
+                                <td><span t-out="o.partner_id.name or '-'"/></td>
                             </tr>
                             <tr>
                                 <td style="font-weight: bold;">Lokasi / Alamat Lengkap</td>
                                 <td>
-                                    <span t-esc="o.street or ''"/>,
-                                    <span t-esc="o.village or ''"/>,
-                                    <span t-esc="o.district or ''"/>,
-                                    <span t-esc="o.city or ''"/>
+                                    <span t-out="o.street or ''"/>,
+                                    <span t-out="o.village or ''"/>,
+                                    <span t-out="o.district or ''"/>,
+                                    <span t-out="o.city or ''"/>
                                 </td>
                             </tr>
                         </tbody>
@@ -86,30 +86,30 @@
                             </tr>
                             <tr>
                                 <td style="font-weight: bold;">Nomor Sertifikat Wakaf BPN</td>
-                                <td><span t-esc="o.bpn_certificate_number or 'Dalam Proses Pendaftaran BPN'"/></td>
+                                <td><span t-out="o.bpn_certificate_number or 'Dalam Proses Pendaftaran BPN'"/></td>
                             </tr>
                             <tr>
                                 <td style="font-weight: bold;">Nomor Identifikasi Bidang (NIB)</td>
-                                <td><span t-esc="o.nib_number or '-'"/></td>
+                                <td><span t-out="o.nib_number or '-'"/></td>
                             </tr>
                             <tr>
                                 <td style="font-weight: bold;">Luas Tanah / Bangunan</td>
-                                <td><span t-esc="o.land_area"/> m² / <span t-esc="o.building_area"/> m²</td>
+                                <td><span t-out="o.land_area"/> m² / <span t-out="o.building_area"/> m²</td>
                             </tr>
                             <tr>
                                 <td style="font-weight: bold;">Koordinat GPS</td>
                                 <td>
-                                    Lat: <span t-esc="o.geolocation_lat or '-'"/>,
-                                    Lng: <span t-esc="o.geolocation_lng or '-'"/>
+                                    Lat: <span t-out="o.geolocation_lat or '-'"/>,
+                                    Lng: <span t-out="o.geolocation_lng or '-'"/>
                                 </td>
                             </tr>
                             <tr>
                                 <td style="font-weight: bold;">Batas-Batas Persil</td>
                                 <td>
-                                    <div><strong>Utara:</strong> <span t-esc="o.boundaries_north or '-'"/></div>
-                                    <div><strong>Selatan:</strong> <span t-esc="o.boundaries_south or '-'"/></div>
-                                    <div><strong>Timur:</strong> <span t-esc="o.boundaries_east or '-'"/></div>
-                                    <div><strong>Barat:</strong> <span t-esc="o.boundaries_west or '-'"/></div>
+                                    <div><strong>Utara:</strong> <span t-out="o.boundaries_north or '-'"/></div>
+                                    <div><strong>Selatan:</strong> <span t-out="o.boundaries_south or '-'"/></div>
+                                    <div><strong>Timur:</strong> <span t-out="o.boundaries_east or '-'"/></div>
+                                    <div><strong>Barat:</strong> <span t-out="o.boundaries_west or '-'"/></div>
                                 </td>
                             </tr>
                         </tbody>
@@ -125,13 +125,13 @@
                             </tr>
                             <tr>
                                 <td style="width: 32%; font-weight: bold;">Nilai Perolehan / Ikrar</td>
-                                <td><span t-field="o.currency_id.symbol"/> <span t-esc="'{0:,.2f}'.format(o.acquisition_value)"/></td>
+                                <td><span t-field="o.currency_id.symbol"/> <span t-out="'{0:,.2f}'.format(o.acquisition_value)"/></td>
                             </tr>
                             <tr>
                                 <td style="font-weight: bold;">Nilai Appraisal Pasar Terkini</td>
                                 <td>
-                                    <span t-field="o.currency_id.symbol"/> <span t-esc="'{0:,.2f}'.format(o.current_appraised_value)"/>
-                                    <t t-if="o.appraiser_name"> (Oleh: <span t-esc="o.appraiser_name"/>)</t>
+                                    <span t-field="o.currency_id.symbol"/> <span t-out="'{0:,.2f}'.format(o.current_appraised_value)"/>
+                                    <t t-if="o.appraiser_name"> (Oleh: <span t-out="o.appraiser_name"/>)</t>
                                 </td>
                             </tr>
                             <tr>
@@ -142,7 +142,7 @@
                                 <td style="font-weight: bold;">Proteksi Asuransi Syariah</td>
                                 <td>
                                     <span t-field="o.insurance_status"/>
-                                    <t t-if="o.insurance_policy_number"> (No. Polis: <span t-esc="o.insurance_policy_number"/>)</t>
+                                    <t t-if="o.insurance_policy_number"> (No. Polis: <span t-out="o.insurance_policy_number"/>)</t>
                                 </td>
                             </tr>
                         </tbody>

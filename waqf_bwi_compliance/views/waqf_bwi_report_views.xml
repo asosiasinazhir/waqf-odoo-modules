@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_waqf_bwi_report_list" model="ir.ui.view">
+        <field name="name">waqf.bwi.report.list</field>
+        <field name="model">waqf.bwi.report</field>
+        <field name="arch" type="xml">
+            <list string="Laporan Berkala Nazhir ke BWI">
+                <field name="name"/>
+                <field name="fiscal_year"/>
+                <field name="period_type"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="total_assets" widget="monetary"/>
+                <field name="total_distributed_amount" widget="monetary"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'compiled'"
+                       decoration-warning="state == 'approved'"
+                       decoration-success="state == 'submitted'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_waqf_bwi_report_form" model="ir.ui.view">
+        <field name="name">waqf.bwi.report.form</field>
+        <field name="model">waqf.bwi.report</field>
+        <field name="arch" type="xml">
+            <form string="Laporan Berkala BWI (Semesteran / Tahunan)">
+                <header>
+                    <button name="action_compile_report" string="1. Kompilasi Data Lintas Modul"
+                            type="object" class="oe_highlight"
+                            invisible="state not in ('draft', 'compiled')"/>
+                    <button name="action_approve" string="2. Setujui Pimpinan Nazhir"
+                            type="object" class="oe_highlight btn-primary"
+                            invisible="state != 'compiled'"
+                            groups="waqf_core.group_waqf_manager"/>
+                    <button name="action_mark_submitted" string="3. Tandai Terlapor ke BWI"
+                            type="object" class="oe_highlight btn-success"
+                            invisible="state != 'approved'"
+                            groups="waqf_core.group_waqf_manager"/>
+                    <button name="action_print_pdf" string="Cetak Laporan BWI (PDF)"
+                            type="object" class="btn-secondary"/>
+                    <button name="action_draft" string="Kembalikan ke Draf"
+                            type="object"
+                            invisible="state in ('draft', 'submitted')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,compiled,approved,submitted"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" string="Nomor Laporan BWI"/>
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Periode &amp; Entitas Nazhir">
+                            <field name="period_type" readonly="state in ('approved', 'submitted')"/>
+                            <field name="fiscal_year" readonly="state in ('approved', 'submitted')"/>
+                            <field name="date_from" readonly="state in ('approved', 'submitted')"/>
+                            <field name="date_to" readonly="state in ('approved', 'submitted')"/>
+                            <field name="nazhir_registration_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group string="Pengesahan &amp; Bukti Pelaporan BWI">
+                            <field name="submission_date" readonly="state == 'submitted'"/>
+                            <field name="bwi_receipt_number" readonly="state == 'submitted'"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Ringkasan Akuntansi PSAK 412 &amp; AIW" name="psak412_summary">
+                            <group>
+                                <group string="Ikrar Wakaf Baru (AIW)">
+                                    <field name="pledge_count"/>
+                                    <field name="wakif_count"/>
+                                    <field name="new_pledge_value" widget="monetary"/>
+                                </group>
+                                <group string="Posisi Keuangan &amp; Kepatuhan UU 41/2004">
+                                    <field name="total_assets" widget="monetary"/>
+                                    <field name="net_asset_permanent" widget="monetary"/>
+                                    <field name="net_asset_temporary" widget="monetary"/>
+                                    <field name="net_asset_unrestricted" widget="monetary"/>
+                                    <field name="total_yield_revenue" widget="monetary"/>
+                                    <field name="total_management_expense" widget="monetary"/>
+                                    <field name="total_nazhir_share" widget="monetary"/>
+                                    <field name="nazhir_share_ratio"/>
+                                    <field name="is_nazhir_cap_compliant"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Investasi, Penyaluran &amp; Aset Fisik" name="ops_summary">
+                            <group>
+                                <group string="Investasi &amp; LKS-PWU">
+                                    <field name="active_investment_count"/>
+                                    <field name="total_invested_principal" widget="monetary"/>
+                                    <field name="total_investment_yield" widget="monetary"/>
+                                    <field name="mdr_subsidized_total" widget="monetary"/>
+                                </group>
+                                <group string="Penyaluran &amp; Sertifikasi BPN">
+                                    <field name="distribution_count"/>
+                                    <field name="beneficiary_count"/>
+                                    <field name="total_distributed_amount" widget="monetary"/>
+                                    <field name="physical_asset_count"/>
+                                    <field name="certified_bpn_count"/>
+                                    <field name="disputed_asset_count"/>
+                                    <field name="total_appraised_value" widget="monetary"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Catatan &amp; Rekomendasi" name="notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_waqf_bwi_report" model="ir.actions.act_window">
+        <field name="name">Laporan Berkala BWI (6-Bulanan)</field>
+        <field name="res_model">waqf.bwi.report</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

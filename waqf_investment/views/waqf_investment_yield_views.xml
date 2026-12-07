@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_waqf_investment_yield_list" model="ir.ui.view">
+        <field name="name">waqf.investment.yield.list</field>
+        <field name="model">waqf.investment.yield</field>
+        <field name="arch" type="xml">
+            <list string="Imbal Hasil Pengelolaan Wakaf">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="investment_id"/>
+                <field name="yield_type"/>
+                <field name="gross_amount" widget="monetary" sum="Total Kotor"/>
+                <field name="net_amount" widget="monetary" sum="Total Bersih"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="state" widget="badge" decoration-success="state == 'posted'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_waqf_investment_yield_form" model="ir.ui.view">
+        <field name="name">waqf.investment.yield.form</field>
+        <field name="model">waqf.investment.yield</field>
+        <field name="arch" type="xml">
+            <form string="Pengakuan Imbal Hasil Wakaf">
+                <header>
+                    <button name="action_post" string="Posting Jurnal Hasil (420100)"
+                            type="object" class="oe_highlight btn-success"
+                            invisible="state != 'draft'"
+                            groups="waqf_core.group_waqf_manager"/>
+                    <button name="action_cancel" string="Batalkan"
+                            type="object"
+                            invisible="state != 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,posted"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_move" type="object" class="oe_stat_button"
+                                icon="fa-book" invisible="not move_id">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_text">Entri Jurnal</span>
+                                <span class="o_stat_value">PSAK 412</span>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name" string="Nomor Referensi Hasil"/>
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Sumber &amp; Jenis Hasil">
+                            <field name="investment_id" readonly="state == 'posted'"/>
+                            <field name="date" readonly="state == 'posted'"/>
+                            <field name="yield_type" readonly="state == 'posted'"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group string="Nominal Imbal Hasil">
+                            <field name="currency_id" invisible="1"/>
+                            <field name="gross_amount" widget="monetary" readonly="state == 'posted'"/>
+                            <field name="tax_or_admin_fee" widget="monetary" readonly="state == 'posted'"/>
+                            <field name="net_amount" widget="monetary"/>
+                        </group>
+                    </group>
+                    <group string="Akuntansi PSAK 412">
+                        <field name="journal_id" readonly="state == 'posted'"/>
+                        <field name="revenue_account_id" readonly="state == 'posted'"/>
+                        <field name="expense_account_id" readonly="state == 'posted'"/>
+                        <field name="move_id" readonly="1"/>
+                    </group>
+                    <field name="notes"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_waqf_investment_yield" model="ir.actions.act_window">
+        <field name="name">Imbal Hasil &amp; Kupon Wakaf</field>
+        <field name="res_model">waqf.investment.yield</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>
