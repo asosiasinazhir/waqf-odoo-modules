@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_waqf_certificate_document_qr" inherit_id="waqf_core.report_waqf_certificate_document">
+        <xpath expr="//div[hasclass('page')]" position="inside">
+            <div class="row mt-4 pt-3" style="border-top: 1px dashed #1a5235; font-size: 10px;">
+                <div class="col-9">
+                    <div><strong>Verifikasi Keaslian Digital (QR Code &amp; SHA-256):</strong></div>
+                    <div>Kode Token: <span class="font-monospace" t-out="o.verification_token"/></div>
+                    <div>Sidik Jari Integritas: <span class="font-monospace" t-out="o.verification_hash"/></div>
+                    <div class="text-muted">Pindai QR Code atau akses <span t-out="o.verification_url"/> untuk validasi keaslian dokumen.</div>
+                </div>
+                <div class="col-3 text-end" t-if="o.qr_code_url">
+                    <img t-att-src="o.qr_code_url" style="width: 90px; height: 90px;" alt="QR Verifikasi Sertifikat"/>
+                </div>
+            </div>
+        </xpath>
+    </template>
+</odoo>

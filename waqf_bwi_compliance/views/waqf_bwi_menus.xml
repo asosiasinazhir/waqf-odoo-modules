@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_waqf_bwi_compliance_root"
+              name="Kepatuhan BWI &amp; SDM"
+              parent="waqf_core.menu_waqf_root"
+              sequence="40"/>
+
+    <menuitem id="menu_waqf_bwi_report"
+              name="Laporan Berkala BWI"
+              parent="menu_waqf_bwi_compliance_root"
+              action="action_waqf_bwi_report"
+              sequence="10"/>
+
+    <menuitem id="menu_waqf_nazhir_registration"
+              name="SK Nazhir BWI"
+              parent="menu_waqf_bwi_compliance_root"
+              action="action_waqf_nazhir_registration"
+              sequence="20"/>
+
+    <menuitem id="menu_waqf_nazhir_competency"
+              name="Kompetensi CWC / BNSP"
+              parent="menu_waqf_bwi_compliance_root"
+              action="action_waqf_nazhir_competency"
+              sequence="30"/>
+</odoo>

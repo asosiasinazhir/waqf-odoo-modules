@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_waqf_bwi_report" model="ir.sequence">
+        <field name="name">Nomor Laporan Berkala BWI</field>
+        <field name="code">waqf.bwi.report</field>
+        <field name="prefix">BWI-RPT/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>
