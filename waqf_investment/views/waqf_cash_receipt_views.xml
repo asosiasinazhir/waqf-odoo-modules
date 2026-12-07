@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_waqf_cash_receipt_list" model="ir.ui.view">
+        <field name="name">waqf.cash.receipt.list</field>
+        <field name="model">waqf.cash.receipt</field>
+        <field name="arch" type="xml">
+            <list string="Penerimaan &amp; Rekonsiliasi Wakaf Uang">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="lks_pwu_id"/>
+                <field name="partner_id"/>
+                <field name="waqf_nature" widget="badge"/>
+                <field name="gross_amount" widget="monetary" sum="Total Pokok Wakaf"/>
+                <field name="mdr_fee_amount" widget="monetary"/>
+                <field name="batch_reference" optional="show"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="state" widget="badge"
+                       decoration-warning="state == 'unidentified'"
+                       decoration-info="state in ('identified', 'verified')"
+                       decoration-success="state == 'posted'"
+                       decoration-danger="state == 'cancel'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_waqf_cash_receipt_form" model="ir.ui.view">
+        <field name="name">waqf.cash.receipt.form</field>
+        <field name="model">waqf.cash.receipt</field>
+        <field name="arch" type="xml">
+            <form string="Penerimaan &amp; Rekonsiliasi Wakaf Uang (SWU)">
+                <header>
+                    <button name="action_identify" string="1. Identifikasi Metadata Ikrar"
+                            type="object" class="oe_highlight"
+                            invisible="state != 'unidentified'"/>
+                    <button name="action_verify" string="2. Verifikasi LKS-PWU"
+                            type="object" class="oe_highlight"
+                            invisible="state != 'identified'"
+                            groups="waqf_core.group_waqf_legal,waqf_core.group_waqf_manager"/>
+                    <button name="action_post" string="3. Terbitkan SWU &amp; Jurnal 100%"
+                            type="object" class="oe_highlight btn-success"
+                            invisible="state != 'verified'"
+                            groups="waqf_core.group_waqf_manager"/>
+                    <button name="action_cancel" string="Batalkan"
+                            type="object"
+                            invisible="state in ('posted', 'cancel')"/>
+                    <button name="action_reset_unidentified" string="Kembalikan"
+                            type="object"
+                            invisible="state != 'cancel'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="unidentified,identified,verified,posted"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_move" type="object" class="oe_stat_button"
+                                icon="fa-book" invisible="not move_id">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_text">Entri Jurnal</span>
+                                <span class="o_stat_value">PSAK 412</span>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name" string="Nomor SWU / Referensi"/>
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Identitas Wakif &amp; LKS-PWU">
+                            <field name="date" readonly="state == 'posted'"/>
+                            <field name="lks_pwu_id" readonly="state == 'posted'"/>
+                            <field name="partner_id" readonly="state == 'posted'"/>
+                            <field name="pledge_id" readonly="state == 'posted'"/>
+                            <field name="waqf_nature" readonly="state == 'posted'"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group string="Keutuhan Pokok 100% &amp; Proteksi MDR">
+                            <field name="currency_id" invisible="1"/>
+                            <field name="gross_amount" widget="monetary" readonly="state == 'posted'"/>
+                            <field name="mdr_fee_amount" widget="monetary" readonly="state == 'posted'"/>
+                            <field name="net_received_amount" widget="monetary"/>
+                            <field name="subsidize_mdr" readonly="state == 'posted'"/>
+                            <field name="mdr_subsidy_amount" widget="monetary"/>
+                        </group>
+                    </group>
+                    <group string="Peruntukan &amp; Sub-Ledger Hash Batching">
+                        <field name="allotment_purpose" readonly="state == 'posted'"/>
+                        <field name="batch_reference" readonly="state == 'posted'"/>
+                        <field name="subledger_hash" readonly="1"/>
+                        <field name="move_id" readonly="1"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_waqf_cash_receipt_search" model="ir.ui.view">
+        <field name="name">waqf.cash.receipt.search</field>
+        <field name="model">waqf.cash.receipt</field>
+        <field name="arch" type="xml">
+            <search string="Cari Penerimaan Wakaf Uang">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="batch_reference"/>
+                <filter string="Belum Teridentifikasi" name="filter_unidentified" domain="[('state', '=', 'unidentified')]"/>
+                <filter string="SWU Terbit" name="filter_posted" domain="[('state', '=', 'posted')]"/>
+                <group name="group_by">
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="LKS-PWU" name="group_lks" context="{'group_by': 'lks_pwu_id'}"/>
+                    <filter string="Sifat Wakaf" name="group_nature" context="{'group_by': 'waqf_nature'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_waqf_cash_receipt" model="ir.actions.act_window">
+        <field name="name">Penerimaan &amp; Rekonsiliasi Wakaf Uang (SWU)</field>
+        <field name="res_model">waqf.cash.receipt</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_waqf_cash_receipt_search"/>
+    </record>
+</odoo>

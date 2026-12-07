@@ -16,13 +16,15 @@
                             type="object"
                             string="2. Verifikasi Kepatuhan Syariah &amp; UU 41/2004"
                             class="oe_highlight btn-primary"
-                            invisible="state != 'calculated'"/>
+                            invisible="state != 'calculated'"
+                            groups="waqf_core.group_waqf_manager"/>
 
                     <button name="action_post_journal"
                             type="object"
                             string="3. Posting Entri Jurnal"
                             class="oe_highlight btn-success"
-                            invisible="state != 'verified'"/>
+                            invisible="state != 'verified'"
+                            groups="waqf_core.group_waqf_manager"/>
 
                     <button name="action_draft"
                             type="object"
@@ -88,11 +90,7 @@
                         </page>
                     </notebook>
                 </sheet>
-                <div class="oe_chatter">
-                    <field name="message_follower_ids"/>
-                    <field name="activity_ids"/>
-                    <field name="message_ids"/>
-                </div>
+                <chatter/>
             </form>
         </field>
     </record>
@@ -129,7 +127,7 @@
                 <filter string="Draf" name="filter_draft" domain="[('state', '=', 'draft')]"/>
                 <filter string="Diverifikasi" name="filter_verified" domain="[('state', '=', 'verified')]"/>
                 <filter string="Dijurnal" name="filter_posted" domain="[('state', '=', 'posted')]"/>
-                <group expand="0" string="Kelompokkan Berdasarkan">
+                <group name="group_by">
                     <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
                     <filter string="Periode Akhir" name="group_date_to" context="{'group_by': 'date_to:month'}"/>
                 </group>

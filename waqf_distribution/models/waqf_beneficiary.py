@@ -173,3 +173,14 @@ class WaqfBeneficiary(models.Model):
         for record in self:
             record.write({"eligibility_status": "rejected"})
             record.message_post(body="Status penerima manfaat dinyatakan tidak memenuhi syarat.")
+
+    def action_view_distributions(self):
+        self.ensure_one()
+        return {
+            "name": f"Penyaluran: {self.name}",
+            "type": "ir.actions.act_window",
+            "res_model": "waqf.distribution",
+            "view_mode": "list,form",
+            "domain": [("beneficiary_id", "=", self.id)],
+            "context": {"default_beneficiary_id": self.id},
+        }

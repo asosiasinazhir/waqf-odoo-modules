@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_waqf_nazhir_registration_user,waqf.nazhir.registration.user,model_waqf_nazhir_registration,waqf_core.group_waqf_user,1,0,0,0
+access_waqf_nazhir_registration_manager,waqf.nazhir.registration.manager,model_waqf_nazhir_registration,waqf_core.group_waqf_manager,1,1,1,1
+access_waqf_nazhir_competency_user,waqf.nazhir.competency.user,model_waqf_nazhir_competency,waqf_core.group_waqf_user,1,0,0,0
+access_waqf_nazhir_competency_manager,waqf.nazhir.competency.manager,model_waqf_nazhir_competency,waqf_core.group_waqf_manager,1,1,1,1
+access_waqf_bwi_report_user,waqf.bwi.report.user,model_waqf_bwi_report,waqf_core.group_waqf_user,1,1,1,0
+access_waqf_bwi_report_manager,waqf.bwi.report.manager,model_waqf_bwi_report,waqf_core.group_waqf_manager,1,1,1,1
+access_waqf_pledge_portal,waqf.pledge.portal,waqf_core.model_waqf_pledge,base.group_portal,1,0,0,0
+access_waqf_type_portal,waqf.type.portal,waqf_core.model_waqf_type,base.group_portal,1,0,0,0

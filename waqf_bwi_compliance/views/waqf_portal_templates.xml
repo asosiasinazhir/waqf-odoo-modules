@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Portal My Home Entry -->
+    <template id="portal_my_home_waqf" name="Portal My Home: Wakaf" inherit_id="portal.portal_my_home" priority="30">
+        <xpath expr="//div[@id='portal_common_category']" position="before">
+            <div class="o_portal_category row g-2 mt-3" id="portal_waqf_category">
+                <t t-call="portal.portal_docs_entry">
+                    <t t-set="icon" t-value="'/portal/static/src/img/portal-invoices.svg'"/>
+                    <t t-set="title">Ikrar &amp; Sertifikat Wakaf Saya</t>
+                    <t t-set="text">Pantau AIW/APAIW, verifikasi QR, dan unduh sertifikat wakaf resmi</t>
+                    <t t-set="url" t-value="'/my/waqf'"/>
+                    <t t-set="placeholder_count" t-value="'waqf_pledge_count'"/>
+                </t>
+            </div>
+        </xpath>
+    </template>
+
+    <!-- Portal Wakif: List of Pledges -->
+    <template id="portal_my_waqf_pledges" name="Ikrar Wakaf Saya">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="False"/>
+            <div class="container py-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h3 class="mb-0 text-success fw-bold">Riwayat Ikrar Wakaf Saya (AIW / APAIW)</h3>
+                    <a href="/waqf/verify" class="btn btn-sm btn-outline-success">Verifikasi QR Sertifikat</a>
+                </div>
+                <t t-if="not pledges">
+                    <div class="alert alert-info">Belum ada data ikrar wakaf yang tercatat atas akun Anda.</div>
+                </t>
+                <t t-else="">
+                    <div class="table-responsive">
+                        <table class="table table-hover bg-white shadow-sm rounded">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>No. Registrasi</th>
+                                    <th>No. Akta (PPAIW)</th>
+                                    <th>Tanggal</th>
+                                    <th>Jenis Harta</th>
+                                    <th>Sifat</th>
+                                    <th class="text-end">Nilai Wakaf</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="pledges" t-as="p">
+                                    <tr>
+                                        <td><a t-attf-href="/my/waqf/#{p.id}" t-out="p.name"/></td>
+                                        <td><span t-out="p.document_number or '-'"/></td>
+                                        <td><span t-field="p.date_pledge"/></td>
+                                        <td><span t-out="p.waqf_type_id.name"/></td>
+                                        <td><span t-field="p.waqf_nature"/></td>
+                                        <td class="text-end"><span t-out="p.currency_id.format(p.total_asset_value)"/></td>
+                                        <td><span t-field="p.state"/></td>
+                                        <td>
+                                            <a t-attf-href="/my/waqf/#{p.id}" class="btn btn-sm btn-outline-primary">Detail</a>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </div>
+        </t>
+    </template>
+
+    <!-- Portal Wakif: Detail View -->
+    <template id="portal_my_waqf_pledge_detail" name="Detail Ikrar Wakaf">
+        <t t-call="portal.portal_layout">
+            <div class="container py-4">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+                        <h4 class="mb-0">Akta Ikrar Wakaf: <span t-out="pledge.name"/></h4>
+                        <a t-attf-href="/my/waqf/#{pledge.id}/certificate" class="btn btn-sm btn-light fw-bold">
+                            Unduh Sertifikat PDF
+                        </a>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <table class="table table-sm table-borderless">
+                                    <tr><th style="width: 35%;">Nomor Akta PPAIW</th><td t-out="pledge.document_number or '-'"/></tr>
+                                    <tr><th>Tanggal Ikrar</th><td><span t-field="pledge.date_pledge"/></td></tr>
+                                    <tr><th>Nazhir Amanah</th><td t-out="pledge.nazhir_id.name"/></tr>
+                                    <tr><th>Jenis Harta</th><td t-out="pledge.waqf_type_id.name"/></tr>
+                                    <tr><th>Sifat Waktu</th><td><span t-field="pledge.waqf_nature"/></td></tr>
+                                    <tr><th>Nilai Harta Wakaf</th><td class="fw-bold text-success" t-out="pledge.currency_id.format(pledge.total_asset_value)"/></tr>
+                                    <tr><th>Peruntukan</th><td t-out="pledge.allotment_purpose"/></tr>
+                                    <tr><th>Status</th><td><span t-field="pledge.state"/></td></tr>
+                                    <tr><th>Kode Verifikasi QR</th><td class="font-monospace" t-out="pledge.verification_token"/></tr>
+                                    <tr><th>SHA-256 Digest</th><td class="font-monospace small text-break" t-out="pledge.verification_hash"/></tr>
+                                </table>
+                            </div>
+                            <div class="col-md-4 text-center" t-if="pledge.qr_code_url">
+                                <img t-att-src="pledge.qr_code_url" alt="QR Verifikasi Sertifikat Wakaf" class="img-thumbnail mb-2"/>
+                                <div class="small text-muted">Pindai QR untuk verifikasi keaslian publik</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- Public QR Verification Page (No PII leak) -->
+    <template id="waqf_public_verify_page" name="Verifikasi Keaslian Sertifikat Wakaf">
+        <t t-call="web.layout">
+            <t t-set="title">Verifikasi Sertifikat Wakaf Resmi (BWI / ANI)</t>
+            <div class="container py-5" style="max-width: 780px;">
+                <div class="card shadow border-0">
+                    <div class="card-header bg-success text-white text-center py-3">
+                        <h3 class="mb-1 fw-bold">Verifikasi Keaslian Akta / Sertifikat Wakaf</h3>
+                        <div class="small">Sistem Tata Kelola Wakaf Nasional • Kepatuhan UU No. 41/2004 &amp; PSAK 412</div>
+                    </div>
+                    <div class="card-body p-4">
+                        <form action="/waqf/verify" method="get" class="input-group mb-4">
+                            <input type="text" name="query" class="form-control"
+                                   placeholder="Masukkan Kode Token QR (WQF-...) atau Nomor Akta PPAIW..."
+                                   t-att-value="search_val"/>
+                            <button type="submit" class="btn btn-success fw-bold">Verifikasi Dokumen</button>
+                        </form>
+
+                        <t t-if="searched and not pledge_data">
+                            <div class="alert alert-danger mb-0">
+                                <strong>Dokumen Tidak Ditemukan.</strong> Pastikan kode verifikasi QR atau nomor akta yang Anda masukkan benar.
+                            </div>
+                        </t>
+
+                        <t t-if="pledge_data">
+                            <div t-attf-class="alert #{pledge_data['is_valid'] and 'alert-success' or 'alert-warning'}">
+                                <strong t-if="pledge_data['is_valid']">TERVERIFIKASI SAH &amp; TERBIT</strong>
+                                <strong t-else="">TERCATAT DALAM PROSES (BELUM TERBIT)</strong>
+                                — Registrasi: <span t-out="pledge_data['name']"/>
+                            </div>
+                            <table class="table table-sm table-bordered">
+                                <tr><th style="width: 35%;">Nomor Akta (PPAIW)</th><td t-out="pledge_data['document_number']"/></tr>
+                                <tr><th>Wakif (Disamarkan / PII Safe)</th><td t-out="pledge_data['wakif_masked']"/></tr>
+                                <tr><th>Nazhir Penerima Amanah</th><td t-out="pledge_data['nazhir_name']"/> (Reg. BWI: <span t-out="pledge_data['nazhir_reg']"/>)</tr>
+                                <tr><th>Jenis Harta Wakaf</th><td t-out="pledge_data['waqf_type']"/> (<span t-out="pledge_data['waqf_nature']"/>)</tr>
+                                <tr><th>Nilai / Taksiran Harta</th><td class="fw-bold text-success" t-out="pledge_data['total_value_fmt']"/></tr>
+                                <tr><th>Kode Verifikasi QR</th><td class="font-monospace" t-out="pledge_data['verification_token']"/></tr>
+                                <tr><th>Sidik Jari Integritas (SHA-256)</th><td class="font-monospace small text-break" t-out="pledge_data['verification_hash']"/></tr>
+                            </table>
+                        </t>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

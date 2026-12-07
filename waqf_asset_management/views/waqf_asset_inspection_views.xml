@@ -41,10 +41,26 @@
                     <button name="action_mark_completed" string="Tandai Selesai"
                             type="object" class="oe_highlight"
                             invisible="action_status == 'completed'"/>
+                    <button name="action_post_maintenance_expense" string="Jurnal Biaya Pemeliharaan"
+                            type="object" class="btn-primary"
+                            invisible="action_status != 'completed' or move_id or realized_cost &lt;= 0"
+                            groups="waqf_core.group_waqf_manager"/>
                     <field name="action_status" widget="statusbar"
                            statusbar_visible="no_action_needed,pending,in_progress,completed"/>
                 </header>
                 <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_move"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-book"
+                                invisible="not move_id">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_text">Jurnal Biaya</span>
+                                <span class="o_stat_value">PSAK 412</span>
+                            </div>
+                        </button>
+                    </div>
                     <div class="oe_title">
                         <label for="name" string="Nomor Log Inspeksi"/>
                         <h1>
@@ -82,6 +98,9 @@
                                     <field name="currency_id" invisible="1"/>
                                     <field name="estimated_cost" widget="monetary"/>
                                     <field name="realized_cost" widget="monetary"/>
+                                    <field name="journal_id" readonly="move_id"/>
+                                    <field name="expense_account_id" readonly="move_id"/>
+                                    <field name="move_id" readonly="1"/>
                                 </group>
                             </group>
                         </page>
@@ -112,7 +131,7 @@
                 <separator/>
                 <filter string="Butuh Tindak Lanjut" name="filter_needs_action" domain="[('action_status', 'in', ('pending', 'in_progress'))]"/>
 
-                <group expand="0" string="Kelompokkan Berdasarkan">
+                <group name="group_by">
                     <filter string="Aset Wakaf" name="group_asset" context="{'group_by': 'asset_id'}"/>
                     <filter string="Tipe Inspeksi" name="group_type" context="{'group_by': 'inspection_type'}"/>
                     <filter string="Kondisi Fisik" name="group_condition" context="{'group_by': 'condition_observed'}"/>

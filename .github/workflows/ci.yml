@@ -2,9 +2,9 @@ name: OCA & Python Linting CI
 
 on:
   push:
-    branches: [ "19.0", "18.0", "17.0", "main" ]
+    branches: [ "20.0", "19.0", "18.0", "17.0", "main" ]
   pull_request:
-    branches: [ "19.0", "18.0", "17.0", "main" ]
+    branches: [ "20.0", "19.0", "18.0", "17.0", "main" ]
 
 jobs:
   lint-and-validate:
@@ -18,39 +18,13 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Validate XML Syntax
-        run: |
-          python3 -c "
-          import xml.etree.ElementTree as ET
-          import glob
-          xml_files = sorted(glob.glob('**/*.xml', recursive=True))
-          print(f'Checking {len(xml_files)} XML files...')
-          for f in xml_files:
-              try:
-                  ET.parse(f)
-              except Exception as e:
-                  print(f'ERROR parsing {f}: {e}')
-                  exit(1)
-          print('All XML files are valid.')
-          "
+      - name: Install Pytest
+        run: python3 -m pip install --upgrade pytest
 
-      - name: Compile Python Files
+      - name: Run Repository Validator
         run: |
-          python3 -m py_compile waqf_core/*.py waqf_core/models/*.py
-          python3 -m py_compile l10n_id_waqf_psak112/*.py l10n_id_waqf_psak112/models/*.py
-          python3 -m py_compile waqf_distribution/*.py waqf_distribution/models/*.py
-          python3 -m py_compile waqf_asset_management/*.py waqf_asset_management/models/*.py
-          echo "All Python files compiled successfully."
+          ODOO_VER=$(python3 -c 'import ast; m=ast.literal_eval(open("waqf_core/__manifest__.py").read()); print(".".join(m["version"].split(".")[:2]))')
+          python3 scripts/validate_repo.py --odoo-version "$ODOO_VER"
 
-      - name: Check Manifest Integrity
-        run: |
-          python3 -c "
-          import ast
-          for manifest_path in ['waqf_core/__manifest__.py', 'l10n_id_waqf_psak112/__manifest__.py', 'waqf_distribution/__manifest__.py', 'waqf_asset_management/__manifest__.py']:
-              with open(manifest_path) as f:
-                  m = ast.literal_eval(f.read())
-                  assert m.get('name'), f'Missing name in {manifest_path}'
-                  assert m.get('license') == 'LGPL-3', f'License must be LGPL-3 in {manifest_path}'
-                  assert m.get('installable') is True, f'Must be installable in {manifest_path}'
-                  print(f'Valid manifest: {m[\"name\"]} (v{m[\"version\"]})')
-          "
+      - name: Run Static & Logic Unit Tests
+        run: pytest -v tests_static

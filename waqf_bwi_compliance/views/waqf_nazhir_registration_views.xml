@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_waqf_nazhir_registration_list" model="ir.ui.view">
+        <field name="name">waqf.nazhir.registration.list</field>
+        <field name="model">waqf.nazhir.registration</field>
+        <field name="arch" type="xml">
+            <list string="Registrasi SK Nazhir BWI">
+                <field name="sk_bwi_number"/>
+                <field name="name"/>
+                <field name="nazhir_type"/>
+                <field name="waqf_scope"/>
+                <field name="issue_date"/>
+                <field name="expiry_date"/>
+                <field name="certified_staff_count"/>
+                <field name="status" widget="badge"
+                       decoration-success="status == 'active'"
+                       decoration-warning="status == 'expiring_soon'"
+                       decoration-danger="status == 'expired'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_waqf_nazhir_registration_form" model="ir.ui.view">
+        <field name="name">waqf.nazhir.registration.form</field>
+        <field name="model">waqf.nazhir.registration</field>
+        <field name="arch" type="xml">
+            <form string="Registrasi SK Nazhir BWI">
+                <sheet>
+                    <widget name="web_ribbon" title="SK Aktif" bg_color="text-bg-success" invisible="status != 'active'"/>
+                    <widget name="web_ribbon" title="Segera Perpanjang" bg_color="text-bg-warning" invisible="status != 'expiring_soon'"/>
+                    <widget name="web_ribbon" title="SK Kadaluarsa" bg_color="text-bg-danger" invisible="status != 'expired'"/>
+                    <div class="oe_title">
+                        <label for="sk_bwi_number" string="Nomor SK BWI"/>
+                        <h2><field name="sk_bwi_number" placeholder="Contoh: BWI/NZ/2026/001"/></h2>
+                        <label for="name" string="Nama Lembaga Nazhir"/>
+                        <h1><field name="name" placeholder="Nama Nazhir Terdaftar"/></h1>
+                    </div>
+                    <group>
+                        <group string="Legalitas &amp; Masa Berlaku">
+                            <field name="nazhir_type"/>
+                            <field name="waqf_scope"/>
+                            <field name="issue_date"/>
+                            <field name="expiry_date"/>
+                            <field name="days_to_expiry"/>
+                            <field name="status" widget="badge"/>
+                        </group>
+                        <group string="Dokumen Badan Hukum &amp; Pengawas">
+                            <field name="bwi_province"/>
+                            <field name="notary_deed_number"/>
+                            <field name="kemenkumham_sk"/>
+                            <field name="dps_advisor_name"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="active" widget="boolean_toggle"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Kompetensi Nazhir (SKKNI LSP BWI / CWC™)" name="competencies">
+                            <field name="competency_ids">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="cwc_number"/>
+                                    <field name="bnsp_certificate_number"/>
+                                    <field name="skkni_scheme"/>
+                                    <field name="issue_date"/>
+                                    <field name="expiry_date"/>
+                                    <field name="state" widget="badge"
+                                           decoration-success="state == 'active'"
+                                           decoration-warning="state == 'expiring_soon'"
+                                           decoration-danger="state == 'expired'"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_waqf_nazhir_registration" model="ir.actions.act_window">
+        <field name="name">SK Nazhir BWI &amp; SDM Kompeten</field>
+        <field name="res_model">waqf.nazhir.registration</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_waqf_nazhir_competency_list" model="ir.ui.view">
+        <field name="name">waqf.nazhir.competency.list</field>
+        <field name="model">waqf.nazhir.competency</field>
+        <field name="arch" type="xml">
+            <list string="Sertifikasi Kompetensi Nazhir (SKKNI 47/2021)">
+                <field name="name"/>
+                <field name="registration_id"/>
+                <field name="cwc_number"/>
+                <field name="bnsp_certificate_number"/>
+                <field name="skkni_scheme"/>
+                <field name="expiry_date"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_waqf_nazhir_competency" model="ir.actions.act_window">
+        <field name="name">Kompetensi Nazhir (CWC / BNSP)</field>
+        <field name="res_model">waqf.nazhir.competency</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

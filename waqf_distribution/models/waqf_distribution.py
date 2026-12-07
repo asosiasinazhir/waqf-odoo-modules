@@ -1,7 +1,7 @@
 # Copyright 2026 Amal Produktif, Forum Wakaf Produktif (FWP) & Asosiasi Nazhir Indonesia (ANI)
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl.html).
 
-from odoo import api, fields, models
+from odoo import api, fields, models, _
 from odoo.exceptions import UserError, ValidationError
 
 
@@ -147,6 +147,29 @@ class WaqfDistribution(models.Model):
         readonly=True,
         copy=False,
     )
+    enforce_surplus_check = fields.Boolean(
+        string="Validasi Kecukupan Saldo Aset Neto Tidak Terikat",
+        default=True,
+        tracking=True,
+        help="Menolak realisasi penyaluran apabila melebihi saldo Aset Neto Tidak Terikat (Surplus Bersih Pengelolaan) agar Pokok Wakaf tidak tergerus.",
+    )
+    available_unrestricted_surplus = fields.Monetary(
+        string="Saldo Surplus Siap Salur (PSAK 412)",
+        compute="_compute_available_unrestricted_surplus",
+        currency_field="currency_id",
+        help="Saldo Aset Neto Tidak Terikat yang tersedia hingga tanggal penyaluran.",
+    )
+
+    @api.depends("company_id", "date")
+    def _compute_available_unrestricted_surplus(self):
+        AccountMove = self.env["account.move"]
+        for record in self:
+            if record.company_id:
+                record.available_unrestricted_surplus = AccountMove._get_unrestricted_surplus_balance(
+                    record.company_id, record.date
+                )
+            else:
+                record.available_unrestricted_surplus = 0.0
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -165,7 +188,7 @@ class WaqfDistribution(models.Model):
             dist_account = self.env["account.account"].search(
                 [
                     ("psak112_category", "=", "expense_distribution"),
-                    ("company_id", "=", self.company_id.id),
+                    ("company_ids", "in", [self.company_id.id]),
                 ],
                 limit=1,
             )
@@ -200,6 +223,8 @@ class WaqfDistribution(models.Model):
 
     def action_review(self):
         for record in self:
+            if record.state != "draft":
+                raise UserError(_("Hanya pengajuan berstatus Draf yang dapat ditinjau."))
             record.write({
                 "state": "reviewed",
                 "verifier_id": self.env.user.id,
@@ -209,6 +234,8 @@ class WaqfDistribution(models.Model):
 
     def action_approve(self):
         for record in self:
+            if record.state != "reviewed":
+                raise UserError(_("Persetujuan komite hanya dapat dilakukan setelah penyaluran ditinjau."))
             if record.beneficiary_id.eligibility_status != "eligible":
                 raise ValidationError(
                     f"Penerima manfaat '{record.beneficiary_id.name}' belum berstatus 'Layak Menerima Manfaat (Eligible)'.\n"
@@ -225,6 +252,44 @@ class WaqfDistribution(models.Model):
         for record in self:
             if record.state != "approved":
                 raise UserError("Hanya pengajuan yang telah disetujui (Approved) yang dapat disalurkan.")
+            if record.move_id:
+                raise UserError(_("Entri jurnal penyaluran sudah pernah diterbitkan (%s).") % record.move_id.name)
+
+            if record.enforce_surplus_check:
+                available_surplus = self.env["account.move"]._get_unrestricted_surplus_balance(
+                    record.company_id, record.date
+                )
+                rounding = record.currency_id.rounding or 0.01
+                if record.amount > available_surplus + rounding:
+                    raise ValidationError(
+                        _(
+                            "[PROTEKSI POKOK WAKAF - PSAK 412 & UU NO. 41/2004 PASAL 40]\n\n"
+                            "Saldo Aset Neto Tidak Terikat (Surplus Bersih Pengelolaan) tidak mencukupi untuk penyaluran ini!\n"
+                            "- Saldo Surplus Tersedia: %s\n"
+                            "- Nominal Penyaluran Diajukan: %s\n\n"
+                            "Penyaluran ditolak agar tidak menggerus Pokok Wakaf Abadi."
+                        )
+                        % (
+                            record.currency_id.format(available_surplus),
+                            record.currency_id.format(record.amount),
+                        )
+                    )
+
+            if (
+                record.program_id.enforce_budget_limit
+                and record.program_id.budget_allocated > 0
+                and record.amount > record.program_id.budget_remaining + (record.currency_id.rounding or 0.01)
+            ):
+                raise ValidationError(
+                    _(
+                        "Nominal penyaluran (%s) melebihi sisa plafon anggaran program '%s' (%s)."
+                    )
+                    % (
+                        record.currency_id.format(record.amount),
+                        record.program_id.name,
+                        record.currency_id.format(record.program_id.budget_remaining),
+                    )
+                )
 
             # Resolve credit account from journal
             credit_account = record.journal_id.default_account_id
@@ -293,7 +358,17 @@ class WaqfDistribution(models.Model):
 
     def action_draft(self):
         for record in self:
+            if record.state != "cancel":
+                raise UserError(_("Hanya pengajuan yang dibatalkan yang dapat dikembalikan ke Draf."))
             record.write({"state": "draft"})
+
+    @api.ondelete(at_uninstall=False)
+    def _unlink_except_disbursed(self):
+        for record in self:
+            if record.state == "disbursed":
+                raise UserError(
+                    _("Penyaluran manfaat (%s) yang telah direalisasikan tidak dapat dihapus.") % record.name
+                )
 
     def action_view_move(self):
         self.ensure_one()

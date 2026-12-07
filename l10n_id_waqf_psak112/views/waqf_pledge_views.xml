@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_waqf_pledge_form_psak112" model="ir.ui.view">
+        <field name="name">waqf.pledge.form.psak112</field>
+        <field name="model">waqf.pledge</field>
+        <field name="inherit_id" ref="waqf_core.view_waqf_pledge_form"/>
+        <field name="arch" type="xml">
+            <header position="inside">
+                <button name="action_create_waqf_journal"
+                        type="object"
+                        string="Terbitkan Jurnal PSAK 412"
+                        class="btn-secondary"
+                        invisible="state != 'issued' or move_id or total_asset_value &lt;= 0"
+                        groups="waqf_core.group_waqf_manager"/>
+            </header>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_move"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-book"
+                        invisible="not move_id">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_text">Jurnal Wakaf</span>
+                        <span class="o_stat_value">PSAK 412</span>
+                    </div>
+                </button>
+            </xpath>
+            <notebook position="inside">
+                <page string="Akuntansi PSAK 412" name="psak112_accounting">
+                    <group>
+                        <group string="Otomasi Penjurnalan Awal">
+                            <field name="auto_post_journal" readonly="state in ('issued', 'cancel')"/>
+                            <field name="journal_id" readonly="move_id"/>
+                            <field name="debit_account_id" readonly="move_id"/>
+                            <field name="credit_account_id" readonly="move_id"/>
+                        </group>
+                        <group string="Status Entri Jurnal">
+                            <field name="move_id" readonly="1"/>
+                        </group>
+                    </group>
+                </page>
+            </notebook>
+        </field>
+    </record>
+</odoo>

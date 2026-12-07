@@ -1,7 +1,7 @@
 # Copyright 2026 Amal Produktif, Forum Wakaf Produktif (FWP) & Asosiasi Nazhir Indonesia (ANI)
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl.html).
 
-from odoo import api, fields, models
+from odoo import api, fields, models, _
 from odoo.exceptions import ValidationError
 
 
@@ -273,6 +273,29 @@ class WaqfAsset(models.Model):
                 raise ValidationError("Titik Latitude GPS harus berada di antara -90.0 dan 90.0 derajat!")
             if record.geolocation_lng and not (-180.0 <= record.geolocation_lng <= 180.0):
                 raise ValidationError("Titik Longitude GPS harus berada di antara -180.0 dan 180.0 derajat!")
+
+    @api.ondelete(at_uninstall=False)
+    def _unlink_except_perpetual_waqf(self):
+        for record in self:
+            if record.waqf_nature == "perpetual":
+                raise ValidationError(
+                    _(
+                        "[LARANGAN UU NO. 41/2004 PASAL 40]\n"
+                        "Harta benda wakaf abadi '%s' dilarang keras dihapus, dijual, atau dialihkan!"
+                    ) % record.name
+                )
+
+    def write(self, vals):
+        if "active" in vals and not vals["active"] and not self.env.context.get("allow_waqf_istibdal"):
+            perpetual = self.filtered(lambda r: r.waqf_nature == "perpetual")
+            if perpetual:
+                raise ValidationError(
+                    _(
+                        "[LARANGAN UU NO. 41/2004 PASAL 40]\n"
+                        "Harta benda wakaf abadi (%s) tidak dapat dinonaktifkan/diarsipkan tanpa proses Istibdal resmi."
+                    ) % ", ".join(perpetual.mapped("name"))
+                )
+        return super().write(vals)
 
     def action_view_inspections(self):
         self.ensure_one()

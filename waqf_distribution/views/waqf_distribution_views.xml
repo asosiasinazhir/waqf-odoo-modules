@@ -34,13 +34,16 @@
                 <header>
                     <button name="action_review" string="Tinjau &amp; Verifikasi"
                             type="object" class="oe_highlight"
-                            invisible="state != 'draft'"/>
+                            invisible="state != 'draft'"
+                            groups="waqf_core.group_waqf_legal,waqf_core.group_waqf_manager"/>
                     <button name="action_approve" string="Setujui Penyaluran"
                             type="object" class="oe_highlight"
-                            invisible="state != 'reviewed'"/>
+                            invisible="state != 'reviewed'"
+                            groups="waqf_core.group_waqf_manager"/>
                     <button name="action_disburse" string="Salurkan &amp; Posting Akuntansi"
                             type="object" class="oe_highlight"
-                            invisible="state != 'approved'"/>
+                            invisible="state != 'approved'"
+                            groups="waqf_core.group_waqf_manager"/>
                     <button name="action_cancel" string="Batalkan"
                             type="object"
                             invisible="state in ('disbursed', 'cancel')"/>
@@ -111,8 +114,10 @@
                                 <group string="Pengaturan Akuntansi">
                                     <field name="expense_account_id" readonly="state in ('approved', 'disbursed')"/>
                                     <field name="journal_id" readonly="state in ('approved', 'disbursed')"/>
+                                    <field name="enforce_surplus_check" readonly="state == 'disbursed'"/>
                                 </group>
-                                <group string="Status Entri Jurnal">
+                                <group string="Status Entri Jurnal &amp; Kecukupan Surplus">
+                                    <field name="available_unrestricted_surplus" widget="monetary"/>
                                     <field name="move_id" readonly="1"/>
                                 </group>
                             </group>
@@ -159,7 +164,7 @@
                 <filter string="Tunai Langsung" name="filter_cash" domain="[('disbursement_method', '=', 'cash')]"/>
                 <filter string="Natura / Barang" name="filter_goods" domain="[('disbursement_method', '=', 'goods')]"/>
 
-                <group expand="0" string="Kelompokkan Berdasarkan">
+                <group name="group_by">
                     <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
                     <filter string="Program Penyaluran" name="group_program" context="{'group_by': 'program_id'}"/>
                     <filter string="Mauquf 'Alaih" name="group_beneficiary" context="{'group_by': 'beneficiary_id'}"/>

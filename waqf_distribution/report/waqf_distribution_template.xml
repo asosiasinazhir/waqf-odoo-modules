@@ -47,17 +47,17 @@
                             </tr>
                             <tr>
                                 <td style="font-weight: bold;">Nomor NIK / Legalitas</td>
-                                <td><span t-esc="o.beneficiary_id.identity_number or '-'"/></td>
+                                <td><span t-out="o.beneficiary_id.identity_number or '-'"/></td>
                             </tr>
                             <tr>
                                 <td style="font-weight: bold;">Telepon / Kontak</td>
-                                <td><span t-esc="o.beneficiary_id.phone or '-'"/></td>
+                                <td><span t-out="o.beneficiary_id.phone or '-'"/></td>
                             </tr>
                             <tr>
                                 <td style="font-weight: bold;">Alamat Lengkap</td>
                                 <td>
-                                    <span t-esc="o.beneficiary_id.street or ''"/>,
-                                    <span t-esc="o.beneficiary_id.city or ''"/>
+                                    <span t-out="o.beneficiary_id.street or ''"/>,
+                                    <span t-out="o.beneficiary_id.city or ''"/>
                                 </td>
                             </tr>
                         </tbody>
@@ -90,7 +90,7 @@
                             <tr style="background-color: #fcfcfc;">
                                 <td style="font-weight: bold; font-size: 13px; color: #1a5235;">TOTAL NILAI MANFAAT</td>
                                 <td style="font-weight: bold; font-size: 13px; color: #1a5235;">
-                                    <span t-field="o.currency_id.symbol"/> <span t-esc="'{0:,.2f}'.format(o.amount)"/>
+                                    <span t-field="o.currency_id.symbol"/> <span t-out="'{0:,.2f}'.format(o.amount)"/>
                                 </td>
                             </tr>
                         </tbody>
@@ -110,7 +110,7 @@
                                 <div style="font-weight: bold;">Mauquf 'Alaih</div>
                                 <div style="height: 60px;"></div>
                                 <div style="font-weight: bold; text-decoration: underline;">
-                                    <span t-esc="o.receipt_recipient_name or o.beneficiary_id.name"/>
+                                    <span t-out="o.receipt_recipient_name or o.beneficiary_id.name"/>
                                 </div>
                                 <div style="font-size: 10px; color: #555;">Penerima Manfaat</div>
                             </td>
@@ -119,7 +119,7 @@
                                 <div style="font-weight: bold;">Petugas Penyaluran</div>
                                 <div style="height: 60px;"></div>
                                 <div style="font-weight: bold; text-decoration: underline;">
-                                    <span t-esc="o.disbursed_by_id.name or o.verifier_id.name or 'Petugas Penyaluran'"/>
+                                    <span t-out="o.disbursed_by_id.name or o.verifier_id.name or 'Petugas Penyaluran'"/>
                                 </div>
                                 <div style="font-size: 10px; color: #555;">Staf Pendayagunaan Nazhir</div>
                             </td>
@@ -128,7 +128,7 @@
                                 <div style="font-weight: bold;">Pimpinan Nazhir</div>
                                 <div style="height: 60px;"></div>
                                 <div style="font-weight: bold; text-decoration: underline;">
-                                    <span t-esc="o.approver_id.name or 'Pimpinan Nazhir'"/>
+                                    <span t-out="o.approver_id.name or 'Pimpinan Nazhir'"/>
                                 </div>
                                 <div style="font-size: 10px; color: #555;">Direktur / Ketua Nazhir</div>
                             </td>

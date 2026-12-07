@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="lks_pwu_bsi" model="waqf.lks.pwu">
+        <field name="name">PT Bank Syariah Indonesia Tbk (BSI) - LKS-PWU</field>
+        <field name="code">LKS-BSI</field>
+        <field name="kemenag_sk_number">KMA LKS-PWU Terdaftar</field>
+        <field name="principal_account_id" ref="l10n_id_waqf_psak112.account_1101_cash_waqf"/>
+        <field name="operational_cash_account_id" ref="l10n_id_waqf_psak112.account_1103_cash_operational"/>
+        <field name="mdr_subsidy_account_id" ref="l10n_id_waqf_psak112.account_5202_expense_mdr_subsidy"/>
+    </record>
+
+    <record id="lks_pwu_bmi" model="waqf.lks.pwu">
+        <field name="name">PT Bank Muamalat Indonesia Tbk - LKS-PWU</field>
+        <field name="code">LKS-BMI</field>
+        <field name="kemenag_sk_number">KMA LKS-PWU Terdaftar</field>
+        <field name="principal_account_id" ref="l10n_id_waqf_psak112.account_1101_cash_waqf"/>
+        <field name="operational_cash_account_id" ref="l10n_id_waqf_psak112.account_1103_cash_operational"/>
+        <field name="mdr_subsidy_account_id" ref="l10n_id_waqf_psak112.account_5202_expense_mdr_subsidy"/>
+    </record>
+</odoo>

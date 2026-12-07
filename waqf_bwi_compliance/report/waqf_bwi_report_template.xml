@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_waqf_bwi_document">
+        <t t-call="web.basic_layout">
+            <t t-foreach="docs" t-as="o">
+                <div class="page" style="font-family: Arial, sans-serif; font-size: 11px; color: #1f2937; padding: 20px;">
+                    <div class="text-center mb-3">
+                        <h4 style="font-weight: bold; text-transform: uppercase; margin-bottom: 2px;">
+                            <span t-field="o.company_id.name"/>
+                        </h4>
+                        <h3 style="font-weight: bold; color: #1a5235; border-top: 2px solid #1a5235; border-bottom: 2px solid #1a5235; padding: 6px 0;">
+                            LAPORAN BERKALA PENGELOLAAN WAKAF KEPADA BADAN WAKAF INDONESIA (BWI)
+                        </h3>
+                        <div>
+                            Nomor: <span t-field="o.name"/> | Periode: <span t-field="o.date_from"/> s/d <span t-field="o.date_to"/>
+                        </div>
+                        <div t-if="o.nazhir_registration_id" style="font-size: 10px; color: #555;">
+                            SK Nazhir BWI: <span t-out="o.nazhir_registration_id.sk_bwi_number"/>
+                        </div>
+                    </div>
+
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                            <tr class="table-secondary"><th colspan="2">I. PENERIMAAN IKRAR WAKAF (AIW / APAIW)</th></tr>
+                            <tr><td style="width: 65%;">Jumlah AIW/APAIW Terbit Periode Ini</td><td class="text-end" t-out="o.pledge_count"/></tr>
+                            <tr><td>Jumlah Wakif Unik</td><td class="text-end" t-out="o.wakif_count"/></tr>
+                            <tr><td>Total Nilai Harta Wakaf Baru</td><td class="text-end" t-out="o.currency_id.format(o.new_pledge_value)"/></tr>
+
+                            <tr class="table-secondary"><th colspan="2">II. RINGKASAN AKUNTANSI PSAK 412 &amp; BATASAN HAK NAZHIR (UU 41/2004)</th></tr>
+                            <tr><td>Total Aset Wakaf (Neraca)</td><td class="text-end" t-out="o.currency_id.format(o.total_assets)"/></tr>
+                            <tr><td>Aset Neto Terikat Permanen</td><td class="text-end" t-out="o.currency_id.format(o.net_asset_permanent)"/></tr>
+                            <tr><td>Aset Neto Terikat Temporer</td><td class="text-end" t-out="o.currency_id.format(o.net_asset_temporary)"/></tr>
+                            <tr><td>Aset Neto Tidak Terikat (Surplus Siap Salur)</td><td class="text-end" t-out="o.currency_id.format(o.net_asset_unrestricted)"/></tr>
+                            <tr><td>Hasil Pengelolaan Wakaf Produktif</td><td class="text-end" t-out="o.currency_id.format(o.total_yield_revenue)"/></tr>
+                            <tr><td>Realisasi Hak Imbalan Nazhir (<span t-out="o.nazhir_share_ratio"/>%)</td><td class="text-end" t-out="o.currency_id.format(o.total_nazhir_share)"/></tr>
+
+                            <tr class="table-secondary"><th colspan="2">III. INVESTASI LKS-PWU, PENYALURAN &amp; ASET FISIK BPN</th></tr>
+                            <tr><td>Portofolio Investasi Aktif</td><td class="text-end" t-out="o.currency_id.format(o.total_invested_principal)"/></tr>
+                            <tr><td>Total Talangan Subsidi MDR (Pokok Utuh 100%)</td><td class="text-end" t-out="o.currency_id.format(o.mdr_subsidized_total)"/></tr>
+                            <tr><td>Total Penyaluran Manfaat Mauquf 'Alaih (<span t-out="o.beneficiary_count"/> penerima)</td><td class="text-end" t-out="o.currency_id.format(o.total_distributed_amount)"/></tr>
+                            <tr><td>Aset Fisik Terdaftar / Bersertifikat BPN</td><td class="text-end"><span t-out="o.physical_asset_count"/> / <span t-out="o.certified_bpn_count"/></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

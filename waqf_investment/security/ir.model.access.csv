@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_waqf_lks_pwu_user,waqf.lks.pwu.user,model_waqf_lks_pwu,waqf_core.group_waqf_user,1,0,0,0
+access_waqf_lks_pwu_manager,waqf.lks.pwu.manager,model_waqf_lks_pwu,waqf_core.group_waqf_manager,1,1,1,1
+access_waqf_cash_receipt_user,waqf.cash.receipt.user,model_waqf_cash_receipt,waqf_core.group_waqf_user,1,1,1,0
+access_waqf_cash_receipt_manager,waqf.cash.receipt.manager,model_waqf_cash_receipt,waqf_core.group_waqf_manager,1,1,1,1
+access_waqf_investment_user,waqf.investment.user,model_waqf_investment,waqf_core.group_waqf_user,1,1,1,0
+access_waqf_investment_manager,waqf.investment.manager,model_waqf_investment,waqf_core.group_waqf_manager,1,1,1,1
+access_waqf_investment_yield_user,waqf.investment.yield.user,model_waqf_investment_yield,waqf_core.group_waqf_user,1,1,1,0
+access_waqf_investment_yield_manager,waqf.investment.yield.manager,model_waqf_investment_yield,waqf_core.group_waqf_manager,1,1,1,1
+access_waqf_temporary_maturity_user,waqf.temporary.maturity.user,model_waqf_temporary_maturity,waqf_core.group_waqf_user,1,1,1,0
+access_waqf_temporary_maturity_manager,waqf.temporary.maturity.manager,model_waqf_temporary_maturity,waqf_core.group_waqf_manager,1,1,1,1
