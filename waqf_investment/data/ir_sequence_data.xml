@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_waqf_cash_receipt" model="ir.sequence">
+        <field name="name">Nomor Sertifikat Wakaf Uang (SWU)</field>
+        <field name="code">waqf.cash.receipt</field>
+        <field name="prefix">SWU/%(year)s/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_waqf_investment" model="ir.sequence">
+        <field name="name">Nomor Portofolio Investasi Wakaf</field>
+        <field name="code">waqf.investment</field>
+        <field name="prefix">INV/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_waqf_investment_yield" model="ir.sequence">
+        <field name="name">Nomor Imbal Hasil Investasi Wakaf</field>
+        <field name="code">waqf.investment.yield</field>
+        <field name="prefix">YLD/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_waqf_temporary_maturity" model="ir.sequence">
+        <field name="name">Nomor Penyelesaian Wakaf Temporer</field>
+        <field name="code">waqf.temporary.maturity</field>
+        <field name="prefix">TMP-MAT/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>
