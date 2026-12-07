@@ -5,9 +5,9 @@
         <field name="model">account.move</field>
         <field name="inherit_id" ref="account.view_move_form"/>
         <field name="arch" type="xml">
-            <field name="ref" position="after">
+            <xpath expr="//group[@id='header_right_group']" position="inside">
                 <field name="waqf_pledge_id" options="{'no_create': True}" placeholder="Pilih AIW / APAIW terkait..."/>
-            </field>
+            </xpath>
             <!-- Add column in line_ids (compatible with list tag in 18/19 and tree in 17) -->
             <xpath expr="//field[@name='line_ids']//field[@name='account_id']" position="after">
                 <field name="waqf_net_asset_type" optional="show" widget="badge"

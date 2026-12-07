@@ -24,9 +24,19 @@
         <field name="name">Piutang Bagi Hasil &amp; Pengelolaan Wakaf</field>
         <field name="code">110200</field>
         <field name="account_type">asset_receivable</field>
+        <field name="reconcile" eval="True"/>
         <field name="is_waqf_account">True</field>
         <field name="waqf_net_asset_type">none</field>
         <field name="psak112_category">asset_receivable</field>
+    </record>
+
+    <record id="account_1103_cash_operational" model="account.account">
+        <field name="name">Kas &amp; Bank Infak Operasional / Talangan MDR</field>
+        <field name="code">110300</field>
+        <field name="account_type">asset_cash</field>
+        <field name="is_waqf_account">True</field>
+        <field name="waqf_net_asset_type">none</field>
+        <field name="psak112_category">other</field>
     </record>
 
     <record id="account_1201_investment_sukuk" model="account.account">
@@ -115,7 +125,7 @@
     <record id="account_3301_net_asset_unrestricted" model="account.account">
         <field name="name">Aset Neto Tidak Terikat (Surplus Bersih Pengelolaan)</field>
         <field name="code">330100</field>
-        <field name="account_type">equity_unaffected</field>
+        <field name="account_type">equity</field>
         <field name="is_waqf_account">True</field>
         <field name="waqf_net_asset_type">unrestricted</field>
         <field name="psak112_category">net_asset_unrestricted</field>
@@ -171,6 +181,15 @@
     <record id="account_5201_expense_management" model="account.account">
         <field name="name">Beban Operasional Pengelolaan &amp; Pemeliharaan Aset Wakaf</field>
         <field name="code">520100</field>
+        <field name="account_type">expense</field>
+        <field name="is_waqf_account">True</field>
+        <field name="waqf_net_asset_type">unrestricted</field>
+        <field name="psak112_category">expense_management</field>
+    </record>
+
+    <record id="account_5202_expense_mdr_subsidy" model="account.account">
+        <field name="name">Beban Subsidi Biaya Transaksi (MDR) Payment Gateway</field>
+        <field name="code">520200</field>
         <field name="account_type">expense</field>
         <field name="is_waqf_account">True</field>
         <field name="waqf_net_asset_type">unrestricted</field>

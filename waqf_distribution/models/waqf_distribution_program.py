@@ -49,6 +49,11 @@ class WaqfDistributionProgram(models.Model):
         tracking=True,
         help="Total plafon alokasi hasil bersih pengelolaan wakaf yang dianggarkan untuk program ini.",
     )
+    enforce_budget_limit = fields.Boolean(
+        string="Batasi Sesuai Plafon Anggaran",
+        default=False,
+        help="Jika aktif, sistem menolak penyaluran yang melebihi sisa plafon anggaran program.",
+    )
     budget_realized = fields.Monetary(
         string="Realisasi Penyaluran",
         currency_field="currency_id",

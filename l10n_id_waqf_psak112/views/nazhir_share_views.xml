@@ -16,13 +16,15 @@
                             type="object"
                             string="2. Verifikasi Kepatuhan Syariah &amp; UU 41/2004"
                             class="oe_highlight btn-primary"
-                            invisible="state != 'calculated'"/>
+                            invisible="state != 'calculated'"
+                            groups="waqf_core.group_waqf_manager"/>
 
                     <button name="action_post_journal"
                             type="object"
                             string="3. Posting Entri Jurnal"
                             class="oe_highlight btn-success"
-                            invisible="state != 'verified'"/>
+                            invisible="state != 'verified'"
+                            groups="waqf_core.group_waqf_manager"/>
 
                     <button name="action_draft"
                             type="object"
@@ -88,11 +90,7 @@
                         </page>
                     </notebook>
                 </sheet>
-                <div class="oe_chatter">
-                    <field name="message_follower_ids"/>
-                    <field name="activity_ids"/>
-                    <field name="message_ids"/>
-                </div>
+                <chatter/>
             </form>
         </field>
     </record>

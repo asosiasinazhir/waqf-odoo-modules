@@ -17,7 +17,7 @@
                             SERTIFIKAT IKRAR WAKAF
                         </h2>
                         <div style="font-size: 14px; font-weight: bold;">
-                            Nomor Akta: <span t-esc="o.document_number or '-'"/> | Registrasi: <span t-field="o.name"/>
+                            Nomor Akta: <span t-out="o.document_number or '-'"/> | Registrasi: <span t-field="o.name"/>
                         </div>
                         <div style="font-size: 12px; color: #666;">
                             Berdasarkan UU RI No. 41 Tahun 2004 tentang Wakaf &amp; Standar Badan Wakaf Indonesia (BWI)
@@ -44,13 +44,13 @@
                             <tr>
                                 <td style="font-weight: bold;">NIK / NIB / NPWP</td>
                                 <td>
-                                    <span t-esc="o.partner_id.nik or o.partner_id.nib or o.partner_id.npwp or '-'"/>
+                                    <span t-out="o.partner_id.nik or o.partner_id.nib or o.partner_id.npwp or '-'"/>
                                 </td>
                             </tr>
                             <tr>
                                 <td style="font-weight: bold;">Alamat / Kontak</td>
                                 <td>
-                                    <span t-esc="o.partner_id.contact_address or '-'"/> | Telp: <span t-esc="o.partner_id.phone or '-'"/>
+                                    <span t-out="o.partner_id.contact_address or '-'"/> | Telp: <span t-out="o.partner_id.phone or '-'"/>
                                 </td>
                             </tr>
 
@@ -125,8 +125,8 @@
                         <div class="col-4">
                             <div>PPAIW / KUA,</div>
                             <div style="height: 60px;"></div>
-                            <div><strong><u><span t-esc="o.ppaiw_name or '.......................................'"/></u></strong></div>
-                            <div><span t-esc="o.ppaiw_position or 'Pejabat Pembuat AIW'"/></div>
+                            <div><strong><u><span t-out="o.ppaiw_name or '.......................................'"/></u></strong></div>
+                            <div><span t-out="o.ppaiw_position or 'Pejabat Pembuat AIW'"/></div>
                         </div>
                         <div class="col-4">
                             <div>Pimpinan Nazhir,</div>
@@ -140,13 +140,13 @@
                         <div class="col-6">
                             <div>Saksi I,</div>
                             <div style="height: 45px;"></div>
-                            <div><strong><u><span t-esc="o.witness_1_name or '.......................................'"/></u></strong></div>
+                            <div><strong><u><span t-out="o.witness_1_name or '.......................................'"/></u></strong></div>
                             <div t-if="o.witness_1_nik"><small>NIK: <span t-field="o.witness_1_nik"/></small></div>
                         </div>
                         <div class="col-6">
                             <div>Saksi II,</div>
                             <div style="height: 45px;"></div>
-                            <div><strong><u><span t-esc="o.witness_2_name or '.......................................'"/></u></strong></div>
+                            <div><strong><u><span t-out="o.witness_2_name or '.......................................'"/></u></strong></div>
                             <div t-if="o.witness_2_nik"><small>NIK: <span t-field="o.witness_2_nik"/></small></div>
                         </div>
                     </div>

@@ -42,6 +42,7 @@
                            statusbar_visible="draft,verified_legal,approved_nazhir,issued"/>
                 </header>
                 <sheet>
+                    <div class="oe_button_box" name="button_box"/>
                     <widget name="web_ribbon" title="AIW Terbit" bg_color="text-bg-success" invisible="state != 'issued'"/>
                     <widget name="web_ribbon" title="Dibatalkan" bg_color="text-bg-danger" invisible="state != 'cancel'"/>
 
@@ -171,11 +172,7 @@
                 </sheet>
 
                 <!-- Mail Chatter -->
-                <div class="oe_chatter">
-                    <field name="message_follower_ids"/>
-                    <field name="activity_ids"/>
-                    <field name="message_ids"/>
-                </div>
+                <chatter/>
             </form>
         </field>
     </record>

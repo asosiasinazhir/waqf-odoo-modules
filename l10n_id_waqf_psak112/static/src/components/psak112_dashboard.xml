@@ -10,7 +10,7 @@
                         Dashboard &amp; Pelaporan Akuntansi Wakaf (PSAK 112)
                     </h3>
                     <div class="text-muted small">
-                        Standar IAI &amp; Regulasi UU No. 41 Tahun 2004 | Entitas: <strong class="text-dark"><t t-esc="state.companyName"/></strong>
+                        Standar IAI &amp; Regulasi UU No. 41 Tahun 2004 | Entitas: <strong class="text-dark"><t t-out="state.companyName"/></strong>
                     </div>
                 </div>
 
@@ -40,7 +40,7 @@
                     <div class="card shadow-sm border-0 bg-light-subtle h-100">
                         <div class="card-body p-3">
                             <div class="text-muted small fw-semibold text-uppercase">Total Aset Wakaf</div>
-                            <h4 class="fw-bold text-dark my-1"><t t-esc="state.kpis.total_aset_fmt or 'Rp 0'"/></h4>
+                            <h4 class="fw-bold text-dark my-1"><t t-out="state.kpis.total_aset_fmt or 'Rp 0'"/></h4>
                             <div class="small text-success"><i class="fa fa-shield me-1"/> Terinventarisasi Resmi</div>
                         </div>
                     </div>
@@ -51,7 +51,7 @@
                     <div class="card shadow-sm border-0 border-start border-4 border-success h-100">
                         <div class="card-body p-3">
                             <div class="text-muted small fw-semibold text-uppercase">Neto Terikat Permanen</div>
-                            <h4 class="fw-bold text-success my-1"><t t-esc="state.kpis.net_perm_fmt or 'Rp 0'"/></h4>
+                            <h4 class="fw-bold text-success my-1"><t t-out="state.kpis.net_perm_fmt or 'Rp 0'"/></h4>
                             <div class="small text-danger"><i class="fa fa-lock me-1"/> Pokok Abadi (Haram Berkurang)</div>
                         </div>
                     </div>
@@ -62,7 +62,7 @@
                     <div class="card shadow-sm border-0 border-start border-4 border-warning h-100">
                         <div class="card-body p-3">
                             <div class="text-muted small fw-semibold text-uppercase">Neto Terikat Temporer</div>
-                            <h4 class="fw-bold text-warning my-1"><t t-esc="state.kpis.net_temp_fmt or 'Rp 0'"/></h4>
+                            <h4 class="fw-bold text-warning my-1"><t t-out="state.kpis.net_temp_fmt or 'Rp 0'"/></h4>
                             <div class="small text-muted"><i class="fa fa-clock-o me-1"/> Wakaf Berjangka Waktu</div>
                         </div>
                     </div>
@@ -73,7 +73,7 @@
                     <div class="card shadow-sm border-0 border-start border-4 border-info h-100">
                         <div class="card-body p-3">
                             <div class="text-muted small fw-semibold text-uppercase">Neto Tidak Terikat</div>
-                            <h4 class="fw-bold text-info my-1"><t t-esc="state.kpis.net_unrest_fmt or 'Rp 0'"/></h4>
+                            <h4 class="fw-bold text-info my-1"><t t-out="state.kpis.net_unrest_fmt or 'Rp 0'"/></h4>
                             <div class="small text-success"><i class="fa fa-heart me-1"/> Surplus Siap Salur Mauquf 'Alaih</div>
                         </div>
                     </div>
@@ -85,7 +85,7 @@
                         <div class="card-body p-3">
                             <div class="text-muted small fw-semibold text-uppercase">Rasio Hak Nazhir</div>
                             <h4 class="fw-bold my-1" t-att-class="state.kpis.nazhir_valid ? 'text-primary' : 'text-danger'">
-                                <t t-esc="state.kpis.nazhir_pct or 0"/>%
+                                <t t-out="state.kpis.nazhir_pct or 0"/>%
                             </h4>
                             <div class="small" t-if="state.kpis.nazhir_valid">
                                 <span class="badge text-bg-success">Patuh UU 41/2004 (≤ 10%)</span>
@@ -151,67 +151,67 @@
                                 <tr class="table-light fw-bold text-success"><td colspan="2">ASET WAKAF</td></tr>
                                 <tr>
                                     <td class="ps-4">Kas &amp; Setara Kas Wakaf (LKS-PWU)</td>
-                                    <td class="text-end fw-semibold"><t t-esc="state.reportData.kas_wakaf ? state.reportData.kas_wakaf.fmt : 'Rp 0'"/></td>
+                                    <td class="text-end fw-semibold"><t t-out="state.reportData.kas_wakaf ? state.reportData.kas_wakaf.fmt : 'Rp 0'"/></td>
                                 </tr>
                                 <tr>
                                     <td class="ps-4">Piutang Bagi Hasil &amp; Pengelolaan</td>
-                                    <td class="text-end fw-semibold"><t t-esc="state.reportData.piutang ? state.reportData.piutang.fmt : 'Rp 0'"/></td>
+                                    <td class="text-end fw-semibold"><t t-out="state.reportData.piutang ? state.reportData.piutang.fmt : 'Rp 0'"/></td>
                                 </tr>
                                 <tr>
                                     <td class="ps-4">Investasi Portofolio Produktif (Sukuk/CWLS/Saham Syariah)</td>
-                                    <td class="text-end fw-semibold"><t t-esc="state.reportData.investasi ? state.reportData.investasi.fmt : 'Rp 0'"/></td>
+                                    <td class="text-end fw-semibold"><t t-out="state.reportData.investasi ? state.reportData.investasi.fmt : 'Rp 0'"/></td>
                                 </tr>
                                 <tr>
                                     <td class="ps-4">Aset Tetap Wakaf - Tanah</td>
-                                    <td class="text-end fw-semibold"><t t-esc="state.reportData.tanah ? state.reportData.tanah.fmt : 'Rp 0'"/></td>
+                                    <td class="text-end fw-semibold"><t t-out="state.reportData.tanah ? state.reportData.tanah.fmt : 'Rp 0'"/></td>
                                 </tr>
                                 <tr>
                                     <td class="ps-4">Aset Tetap Wakaf - Bangunan &amp; Sarana Fisik</td>
-                                    <td class="text-end fw-semibold"><t t-esc="state.reportData.bangunan ? state.reportData.bangunan.fmt : 'Rp 0'"/></td>
+                                    <td class="text-end fw-semibold"><t t-out="state.reportData.bangunan ? state.reportData.bangunan.fmt : 'Rp 0'"/></td>
                                 </tr>
                                 <tr>
                                     <td class="ps-4">Akumulasi Penyusutan Bangunan</td>
-                                    <td class="text-end text-muted">(<t t-esc="state.reportData.penyusutan ? state.reportData.penyusutan.fmt : 'Rp 0'"/>)</td>
+                                    <td class="text-end text-muted">(<t t-out="state.reportData.penyusutan ? state.reportData.penyusutan.fmt : 'Rp 0'"/>)</td>
                                 </tr>
                                 <tr class="table-success fw-bold">
                                     <td>TOTAL ASET WAKAF</td>
-                                    <td class="text-end"><t t-esc="state.reportData.total_aset ? state.reportData.total_aset.fmt : 'Rp 0'"/></td>
+                                    <td class="text-end"><t t-out="state.reportData.total_aset ? state.reportData.total_aset.fmt : 'Rp 0'"/></td>
                                 </tr>
 
                                 <tr class="table-light fw-bold text-secondary"><td colspan="2">LIABILITAS</td></tr>
                                 <tr>
                                     <td class="ps-4">Liabilitas Jangka Pendek Pengelolaan</td>
-                                    <td class="text-end fw-semibold"><t t-esc="state.reportData.liab_pendek ? state.reportData.liab_pendek.fmt : 'Rp 0'"/></td>
+                                    <td class="text-end fw-semibold"><t t-out="state.reportData.liab_pendek ? state.reportData.liab_pendek.fmt : 'Rp 0'"/></td>
                                 </tr>
                                 <tr>
                                     <td class="ps-4">Liabilitas Pengembalian Pokok Wakaf Berjangka</td>
-                                    <td class="text-end fw-semibold"><t t-esc="state.reportData.liab_temporer ? state.reportData.liab_temporer.fmt : 'Rp 0'"/></td>
+                                    <td class="text-end fw-semibold"><t t-out="state.reportData.liab_temporer ? state.reportData.liab_temporer.fmt : 'Rp 0'"/></td>
                                 </tr>
                                 <tr class="fw-bold">
                                     <td>TOTAL LIABILITAS</td>
-                                    <td class="text-end"><t t-esc="state.reportData.total_liabilitas ? state.reportData.total_liabilitas.fmt : 'Rp 0'"/></td>
+                                    <td class="text-end"><t t-out="state.reportData.total_liabilitas ? state.reportData.total_liabilitas.fmt : 'Rp 0'"/></td>
                                 </tr>
 
                                 <tr class="table-light fw-bold text-primary"><td colspan="2">ASET NETO (PSAK 112)</td></tr>
                                 <tr>
                                     <td class="ps-4">Aset Neto Terikat Permanen (Pokok Wakaf Abadi)</td>
-                                    <td class="text-end fw-bold text-success"><t t-esc="state.reportData.neto_permanen ? state.reportData.neto_permanen.fmt : 'Rp 0'"/></td>
+                                    <td class="text-end fw-bold text-success"><t t-out="state.reportData.neto_permanen ? state.reportData.neto_permanen.fmt : 'Rp 0'"/></td>
                                 </tr>
                                 <tr>
                                     <td class="ps-4">Aset Neto Terikat Temporer (Pokok Wakaf Berjangka)</td>
-                                    <td class="text-end fw-semibold text-warning"><t t-esc="state.reportData.neto_temporer ? state.reportData.neto_temporer.fmt : 'Rp 0'"/></td>
+                                    <td class="text-end fw-semibold text-warning"><t t-out="state.reportData.neto_temporer ? state.reportData.neto_temporer.fmt : 'Rp 0'"/></td>
                                 </tr>
                                 <tr>
                                     <td class="ps-4">Aset Neto Tidak Terikat (Surplus Pengelolaan Belum Disalurkan)</td>
-                                    <td class="text-end fw-semibold text-info"><t t-esc="state.reportData.neto_tidak_terikat ? state.reportData.neto_tidak_terikat.fmt : 'Rp 0'"/></td>
+                                    <td class="text-end fw-semibold text-info"><t t-out="state.reportData.neto_tidak_terikat ? state.reportData.neto_tidak_terikat.fmt : 'Rp 0'"/></td>
                                 </tr>
                                 <tr class="table-info fw-bold">
                                     <td>TOTAL ASET NETO</td>
-                                    <td class="text-end"><t t-esc="state.reportData.total_aset_neto ? state.reportData.total_aset_neto.fmt : 'Rp 0'"/></td>
+                                    <td class="text-end"><t t-out="state.reportData.total_aset_neto ? state.reportData.total_aset_neto.fmt : 'Rp 0'"/></td>
                                 </tr>
                                 <tr class="table-dark fw-bold fs-6">
                                     <td>TOTAL LIABILITAS DAN ASET NETO</td>
-                                    <td class="text-end"><t t-esc="state.reportData.total_liab_neto ? state.reportData.total_liab_neto.fmt : 'Rp 0'"/></td>
+                                    <td class="text-end"><t t-out="state.reportData.total_liab_neto ? state.reportData.total_liab_neto.fmt : 'Rp 0'"/></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -230,31 +230,31 @@
                                 <tr>
                                     <td class="ps-4">Wakaf Uang Abadi / Muabbad</td>
                                     <td><span class="badge text-bg-success">Permanen</span></td>
-                                    <td class="text-end fw-semibold"><t t-esc="state.reportData.cash_permanent ? state.reportData.cash_permanent.fmt : 'Rp 0'"/></td>
+                                    <td class="text-end fw-semibold"><t t-out="state.reportData.cash_permanent ? state.reportData.cash_permanent.fmt : 'Rp 0'"/></td>
                                 </tr>
                                 <tr>
                                     <td class="ps-4">Wakaf Uang Berjangka / Muaqqat</td>
                                     <td><span class="badge text-bg-warning">Temporer</span></td>
-                                    <td class="text-end fw-semibold"><t t-esc="state.reportData.cash_temporary ? state.reportData.cash_temporary.fmt : 'Rp 0'"/></td>
+                                    <td class="text-end fw-semibold"><t t-out="state.reportData.cash_temporary ? state.reportData.cash_temporary.fmt : 'Rp 0'"/></td>
                                 </tr>
 
                                 <tr class="table-light fw-bold text-primary"><td colspan="3">B. BENDA TIDAK BERGERAK</td></tr>
                                 <tr>
                                     <td class="ps-4">Tanah Wakaf Bersertifikat</td>
                                     <td><span class="badge text-bg-success">Permanen</span></td>
-                                    <td class="text-end fw-semibold"><t t-esc="state.reportData.immovable_land ? state.reportData.immovable_land.fmt : 'Rp 0'"/></td>
+                                    <td class="text-end fw-semibold"><t t-out="state.reportData.immovable_land ? state.reportData.immovable_land.fmt : 'Rp 0'"/></td>
                                 </tr>
                                 <tr>
                                     <td class="ps-4">Bangunan, Pesantren, Ruko &amp; Sarana Fisik</td>
                                     <td><span class="badge text-bg-success">Permanen</span></td>
-                                    <td class="text-end fw-semibold"><t t-esc="state.reportData.immovable_building ? state.reportData.immovable_building.fmt : 'Rp 0'"/></td>
+                                    <td class="text-end fw-semibold"><t t-out="state.reportData.immovable_building ? state.reportData.immovable_building.fmt : 'Rp 0'"/></td>
                                 </tr>
 
                                 <tr class="table-light fw-bold text-secondary"><td colspan="3">C. BENDA BERGERAK SELAIN UANG</td></tr>
                                 <tr>
                                     <td class="ps-4">Kendaraan Operasional, Mesin, HAKI &amp; Logam Mulia</td>
                                     <td><span class="badge text-bg-info">Permanen / Temporer</span></td>
-                                    <td class="text-end fw-semibold"><t t-esc="state.reportData.movable_other ? state.reportData.movable_other.fmt : 'Rp 0'"/></td>
+                                    <td class="text-end fw-semibold"><t t-out="state.reportData.movable_other ? state.reportData.movable_other.fmt : 'Rp 0'"/></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -271,46 +271,46 @@
                                 <tr class="table-light fw-bold text-success"><td colspan="2">PENERIMAAN WAKAF &amp; HASIL PENGELOLAAN</td></tr>
                                 <tr>
                                     <td class="ps-4">Penerimaan Wakaf Uang Permanen</td>
-                                    <td class="text-end fw-semibold"><t t-esc="state.reportData.terima_permanen ? state.reportData.terima_permanen.fmt : 'Rp 0'"/></td>
+                                    <td class="text-end fw-semibold"><t t-out="state.reportData.terima_permanen ? state.reportData.terima_permanen.fmt : 'Rp 0'"/></td>
                                 </tr>
                                 <tr>
                                     <td class="ps-4">Penerimaan Wakaf Uang Temporer</td>
-                                    <td class="text-end fw-semibold"><t t-esc="state.reportData.terima_temporer ? state.reportData.terima_temporer.fmt : 'Rp 0'"/></td>
+                                    <td class="text-end fw-semibold"><t t-out="state.reportData.terima_temporer ? state.reportData.terima_temporer.fmt : 'Rp 0'"/></td>
                                 </tr>
                                 <tr>
                                     <td class="ps-4">Penerimaan Wakaf Aset Selain Uang</td>
-                                    <td class="text-end fw-semibold"><t t-esc="state.reportData.terima_nonkas ? state.reportData.terima_nonkas.fmt : 'Rp 0'"/></td>
+                                    <td class="text-end fw-semibold"><t t-out="state.reportData.terima_nonkas ? state.reportData.terima_nonkas.fmt : 'Rp 0'"/></td>
                                 </tr>
                                 <tr>
                                     <td class="ps-4">Hasil Pengelolaan &amp; Pengembangan Wakaf Produktif</td>
-                                    <td class="text-end fw-semibold"><t t-esc="state.reportData.hasil_kelola ? state.reportData.hasil_kelola.fmt : 'Rp 0'"/></td>
+                                    <td class="text-end fw-semibold"><t t-out="state.reportData.hasil_kelola ? state.reportData.hasil_kelola.fmt : 'Rp 0'"/></td>
                                 </tr>
                                 <tr class="table-success fw-bold">
                                     <td>TOTAL PENERIMAAN</td>
-                                    <td class="text-end"><t t-esc="state.reportData.total_penerimaan ? state.reportData.total_penerimaan.fmt : 'Rp 0'"/></td>
+                                    <td class="text-end"><t t-out="state.reportData.total_penerimaan ? state.reportData.total_penerimaan.fmt : 'Rp 0'"/></td>
                                 </tr>
 
                                 <tr class="table-light fw-bold text-danger"><td colspan="2">PENGELUARAN &amp; PENYALURAN</td></tr>
                                 <tr>
                                     <td class="ps-4">Bagian Hak Imbalan Nazhir (Maks 10% UU 41/2004)</td>
-                                    <td class="text-end fw-semibold"><t t-esc="state.reportData.hak_nazhir ? state.reportData.hak_nazhir.fmt : 'Rp 0'"/></td>
+                                    <td class="text-end fw-semibold"><t t-out="state.reportData.hak_nazhir ? state.reportData.hak_nazhir.fmt : 'Rp 0'"/></td>
                                 </tr>
                                 <tr>
                                     <td class="ps-4">Beban Operasional Pengelolaan &amp; Pemeliharaan Aset</td>
-                                    <td class="text-end fw-semibold"><t t-esc="state.reportData.beban_kelola ? state.reportData.beban_kelola.fmt : 'Rp 0'"/></td>
+                                    <td class="text-end fw-semibold"><t t-out="state.reportData.beban_kelola ? state.reportData.beban_kelola.fmt : 'Rp 0'"/></td>
                                 </tr>
                                 <tr>
                                     <td class="ps-4">Penyaluran Manfaat Wakaf kepada Mauquf 'Alaih</td>
-                                    <td class="text-end fw-semibold"><t t-esc="state.reportData.beban_salur ? state.reportData.beban_salur.fmt : 'Rp 0'"/></td>
+                                    <td class="text-end fw-semibold"><t t-out="state.reportData.beban_salur ? state.reportData.beban_salur.fmt : 'Rp 0'"/></td>
                                 </tr>
                                 <tr class="table-danger fw-bold">
                                     <td>TOTAL PENGELUARAN &amp; PENYALURAN</td>
-                                    <td class="text-end"><t t-esc="state.reportData.total_beban ? state.reportData.total_beban.fmt : 'Rp 0'"/></td>
+                                    <td class="text-end"><t t-out="state.reportData.total_beban ? state.reportData.total_beban.fmt : 'Rp 0'"/></td>
                                 </tr>
 
                                 <tr class="table-dark fw-bold fs-6">
                                     <td>SURPLUS / (DEFISIT) PERIODE BERJALAN</td>
-                                    <td class="text-end"><t t-esc="state.reportData.surplus_periode ? state.reportData.surplus_periode.fmt : 'Rp 0'"/></td>
+                                    <td class="text-end"><t t-out="state.reportData.surplus_periode ? state.reportData.surplus_periode.fmt : 'Rp 0'"/></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -327,46 +327,52 @@
                                 <tr class="table-light fw-bold text-success"><td colspan="2">ARUS KAS DARI AKTIVITAS OPERASI &amp; PENYALURAN</td></tr>
                                 <tr>
                                     <td class="ps-4">Kas Diterima dari Hasil Pengelolaan Wakaf Produktif</td>
-                                    <td class="text-end fw-semibold"><t t-esc="state.reportData.kas_hasil_kelola ? state.reportData.kas_hasil_kelola.fmt : 'Rp 0'"/></td>
+                                    <td class="text-end fw-semibold"><t t-out="state.reportData.kas_hasil_kelola ? state.reportData.kas_hasil_kelola.fmt : 'Rp 0'"/></td>
                                 </tr>
                                 <tr>
                                     <td class="ps-4">Kas Disalurkan untuk Manfaat Mauquf 'Alaih</td>
-                                    <td class="text-end text-danger">(<t t-esc="state.reportData.kas_salur ? state.reportData.kas_salur.fmt : 'Rp 0'"/>)</td>
+                                    <td class="text-end text-danger">(<t t-out="state.reportData.kas_salur ? state.reportData.kas_salur.fmt : 'Rp 0'"/>)</td>
                                 </tr>
                                 <tr>
                                     <td class="ps-4">Kas Dibayarkan untuk Hak Nazhir &amp; Operasional</td>
-                                    <td class="text-end text-danger">(<t t-esc="state.reportData.kas_hak_nazhir ? state.reportData.kas_hak_nazhir.fmt : 'Rp 0'"/>)</td>
+                                    <td class="text-end text-danger">(<t t-out="state.reportData.kas_operasional_total ? state.reportData.kas_operasional_total.fmt : 'Rp 0'"/>)</td>
                                 </tr>
                                 <tr class="fw-bold">
                                     <td>Arus Kas Bersih dari Aktivitas Operasi</td>
-                                    <td class="text-end"><t t-esc="state.reportData.arus_kas_operasi ? state.reportData.arus_kas_operasi.fmt : 'Rp 0'"/></td>
+                                    <td class="text-end"><t t-out="state.reportData.arus_kas_operasi ? state.reportData.arus_kas_operasi.fmt : 'Rp 0'"/></td>
+                                </tr>
+
+                                <tr class="table-light fw-bold text-info"><td colspan="2">ARUS KAS DARI AKTIVITAS INVESTASI WAKAF</td></tr>
+                                <tr class="fw-bold">
+                                    <td>Arus Kas Bersih dari Aktivitas Investasi (Penempatan / Pencairan)</td>
+                                    <td class="text-end"><t t-out="state.reportData.arus_kas_investasi ? state.reportData.arus_kas_investasi.fmt : 'Rp 0'"/></td>
                                 </tr>
 
                                 <tr class="table-light fw-bold text-primary"><td colspan="2">ARUS KAS DARI PENERIMAAN POKOK WAKAF</td></tr>
                                 <tr>
                                     <td class="ps-4">Penerimaan Kas Pokok Wakaf Permanen</td>
-                                    <td class="text-end fw-semibold"><t t-esc="state.reportData.kas_terima_permanen ? state.reportData.kas_terima_permanen.fmt : 'Rp 0'"/></td>
+                                    <td class="text-end fw-semibold"><t t-out="state.reportData.kas_terima_permanen ? state.reportData.kas_terima_permanen.fmt : 'Rp 0'"/></td>
                                 </tr>
                                 <tr>
                                     <td class="ps-4">Penerimaan Kas Pokok Wakaf Temporer</td>
-                                    <td class="text-end fw-semibold"><t t-esc="state.reportData.kas_terima_temporer ? state.reportData.kas_terima_temporer.fmt : 'Rp 0'"/></td>
+                                    <td class="text-end fw-semibold"><t t-out="state.reportData.kas_terima_temporer ? state.reportData.kas_terima_temporer.fmt : 'Rp 0'"/></td>
                                 </tr>
                                 <tr class="fw-bold">
                                     <td>Arus Kas Bersih dari Penerimaan Pokok Wakaf</td>
-                                    <td class="text-end"><t t-esc="state.reportData.arus_kas_wakaf ? state.reportData.arus_kas_wakaf.fmt : 'Rp 0'"/></td>
+                                    <td class="text-end"><t t-out="state.reportData.arus_kas_wakaf ? state.reportData.arus_kas_wakaf.fmt : 'Rp 0'"/></td>
                                 </tr>
 
                                 <tr class="table-success fw-bold">
                                     <td>KENAIKAN (PENURUNAN) BERSIH KAS WAKAF</td>
-                                    <td class="text-end"><t t-esc="state.reportData.kenaikan_bersih_kas ? state.reportData.kenaikan_bersih_kas.fmt : 'Rp 0'"/></td>
+                                    <td class="text-end"><t t-out="state.reportData.kenaikan_bersih_kas ? state.reportData.kenaikan_bersih_kas.fmt : 'Rp 0'"/></td>
                                 </tr>
                                 <tr>
                                     <td>Saldo Awal Kas dan Setara Kas</td>
-                                    <td class="text-end"><t t-esc="state.reportData.saldo_awal_kas ? state.reportData.saldo_awal_kas.fmt : 'Rp 0'"/></td>
+                                    <td class="text-end"><t t-out="state.reportData.saldo_awal_kas ? state.reportData.saldo_awal_kas.fmt : 'Rp 0'"/></td>
                                 </tr>
                                 <tr class="table-dark fw-bold fs-6">
                                     <td>SALDO AKHIR KAS DAN SETARA KAS</td>
-                                    <td class="text-end"><t t-esc="state.reportData.saldo_akhir_kas ? state.reportData.saldo_akhir_kas.fmt : 'Rp 0'"/></td>
+                                    <td class="text-end"><t t-out="state.reportData.saldo_akhir_kas ? state.reportData.saldo_akhir_kas.fmt : 'Rp 0'"/></td>
                                 </tr>
                             </tbody>
                         </table>

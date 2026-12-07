@@ -47,6 +47,7 @@
                         <group string="Anggaran &amp; Realisasi">
                             <field name="currency_id" invisible="1"/>
                             <field name="budget_allocated" widget="monetary"/>
+                            <field name="enforce_budget_limit"/>
                             <field name="budget_realized" widget="monetary"/>
                             <field name="budget_remaining" widget="monetary"/>
                             <field name="distribution_count"/>

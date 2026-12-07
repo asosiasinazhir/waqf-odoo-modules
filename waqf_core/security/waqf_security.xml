@@ -6,9 +6,17 @@
         <field name="sequence">25</field>
     </record>
 
+    <record id="res_groups_privilege_waqf" model="res.groups.privilege">
+        <field name="name">Pengelolaan Wakaf</field>
+        <field name="sequence">25</field>
+        <field name="category_id" ref="module_category_waqf"/>
+    </record>
+
     <!-- Group: Staff Operasional Wakaf -->
     <record id="group_waqf_user" model="res.groups">
         <field name="name">Petugas Operasional Wakaf</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="res_groups_privilege_waqf"/>
         <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
         <field name="comment">Pengguna dapat menginput data wakif, pendaftaran AIW/APAIW, dan mencetak dokumen wakaf.</field>
     </record>
@@ -16,6 +24,8 @@
     <!-- Group: Tim Legalitas Wakaf -->
     <record id="group_waqf_legal" model="res.groups">
         <field name="name">Verifikator Legal Wakaf</field>
+        <field name="sequence">20</field>
+        <field name="privilege_id" ref="res_groups_privilege_waqf"/>
         <field name="implied_ids" eval="[(4, ref('group_waqf_user'))]"/>
         <field name="comment">Pengguna berwenang memverifikasi keabsahan dokumen legalitas, tanah, dan sertifikasi wakaf.</field>
     </record>
@@ -23,6 +33,8 @@
     <!-- Group: Pimpinan Nazhir / Manajer -->
     <record id="group_waqf_manager" model="res.groups">
         <field name="name">Pimpinan Nazhir / Pengelola</field>
+        <field name="sequence">30</field>
+        <field name="privilege_id" ref="res_groups_privilege_waqf"/>
         <field name="implied_ids" eval="[(4, ref('group_waqf_legal'))]"/>
         <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
         <field name="comment">Akses penuh menyetujui ikrar wakaf, menerbitkan akta, dan mengelola konfigurasi sistem.</field>
