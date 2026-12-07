@@ -38,10 +38,12 @@ Sistem ini dirancang untuk patuh dan selaras dengan 3 pilar:
 
 | Modul | Status | Deskripsi Utama |
 | :--- | :--- | :--- |
-| [`waqf_core`](waqf_core/) | ✅ Siap Pakai | **Modul Inti & Operasional**: Master data Wakif (KYC, NIK 16 digit, NPWP/NIB), pencatatan Akta Ikrar Wakaf (AIW/APAIW), alur verifikasi standar BWI (*Draft -> Verified Legal -> Approved Nazhir -> Issued*), dan cetak Sertifikat Wakaf resmi berstandar BWI (QWeb PDF). |
-| [`l10n_id_waqf_psak112`](l10n_id_waqf_psak112/) | ✅ Siap Pakai | **Akuntansi Syariah PSAK 412 (112)**: Bagan Akun Standar (COA), Klasifikasi Aset Neto (Permanen, Temporer, Tidak Terikat), Validasi Syariah dana pokok abadi haram berkurang/disalurkan, Batasan hak operasional Nazhir maks 10% (UU 41/2004 Ps. 12), Dashboard Interaktif OWL, dan 4 Laporan Keuangan Wajib PSAK 412/112. |
-| [`waqf_distribution`](waqf_distribution/) | ✅ Siap Pakai | **Penyaluran Manfaat**: Master data Mauquf 'Alaih (Individu/Lembaga), Asesmen kelayakan syariah, Program pendayagunaan, Otomasi entri jurnal beban PSAK 412 (Aset Neto Tidak Terikat), Proteksi syariah dana pokok abadi haram disalurkan, dan Dokumen BAST/Kuitansi Standar BWI (QWeb PDF). |
-| [`waqf_asset_management`](waqf_asset_management/) | ✅ Siap Pakai | **Penjagaan Aset Abadi**: Pencatatan aset tanah & fisik wakaf, status sertifikat BPN, nomor identifikasi bidang (NIB), tapal batas persil, koordinat GPS & peta, status asuransi syariah (takaful), dan log inspeksi pemeliharaan rutin. |
+| [`waqf_core`](waqf_core/) | ✅ Siap Pakai | **Modul Inti & Operasional**: Master data Wakif (KYC, NIK 16 digit, NPWP/NIB), pencatatan Akta Ikrar Wakaf (AIW/APAIW), alur verifikasi standar BWI (*Draft -> Verified Legal -> Approved Nazhir -> Issued*), proteksi anti-hapus AIW terbit, dan cetak Sertifikat Wakaf resmi berstandar BWI (QWeb PDF). |
+| [`l10n_id_waqf_psak112`](l10n_id_waqf_psak112/) | ✅ Siap Pakai | **Akuntansi Syariah PSAK 412 (112)**: Bagan Akun Standar (COA), otomasi jurnal PSAK 412 saat AIW terbit, Klasifikasi Aset Neto (Permanen, Temporer, Tidak Terikat), proteksi syariah pokok abadi & Istibdal (UU 41/2004 Ps. 40), Batasan hak operasional Nazhir maks 10%, Dashboard Interaktif OWL, dan 4 Laporan Keuangan Wajib PSAK 412/112. |
+| [`waqf_investment`](waqf_investment/) | ✅ Siap Pakai | **Investasi & Wakaf Uang (LKS-PWU & CWLS)**: Master LKS-PWU (segregasi akun akad), rekonsiliasi Wakaf Uang & solusi 4 friksi operasional ANI (proteksi MDR fee 100% pokok utuh & sub-ledger SHA-256 hash batching), cetak SWU PDF, portofolio CWLS/Sukuk/Deposito Syariah, pengakuan imbal hasil (`420100`), serta jatuh tempo Wakaf Berjangka/Temporer. |
+| [`waqf_distribution`](waqf_distribution/) | ✅ Siap Pakai | **Penyaluran Manfaat**: Master data Mauquf 'Alaih (Individu/Lembaga), Asesmen kelayakan syariah, Program pendayagunaan, validasi kecukupan saldo Aset Neto Tidak Terikat sebelum penyaluran, otomasi jurnal beban PSAK 412 (`530100`), dan Dokumen BAST/Kuitansi Standar BWI (QWeb PDF). |
+| [`waqf_asset_management`](waqf_asset_management/) | ✅ Siap Pakai | **Penjagaan Aset Abadi**: Registrasi otomatis aset fisik dari AIW non-uang, proteksi anti-hapus/arsip aset abadi tanpa Istibdal, status sertifikat BPN, NIB, tapal batas persil 4 sisi, koordinat GPS, asuransi takaful, dan log inspeksi + jurnal biaya pemeliharaan. |
+| [`waqf_bwi_compliance`](waqf_bwi_compliance/) | ✅ Siap Pakai | **Kepatuhan BWI & Portal Verifikasi Wakif**: Manajemen SK Nazhir BWI & direktori kompetensi SKKNI No. 47/2021 (`SS.001`–`SS.013` / CWC™ / BNSP), kompilasi otomatis Laporan Berkala 6-Bulanan BWI + PDF, QR Code & SHA-256 verifikasi sertifikat publik (`/waqf/verify`) aman PII, dan Portal Wakif (`/my/waqf`). |
 
 ---
 
@@ -87,7 +89,7 @@ Jika Anda sudah memiliki instalasi Odoo 19.0 atau 18.0 yang berjalan:
 Masuk ke direktori custom add-ons Odoo Anda:
 ```bash
 cd /path/to/odoo/custom-addons
-git clone https://github.com/ridloabelian/waqf-odoo-modules.git -b 19.0
+git clone https://github.com/asosiasinazhir/waqf-odoo-modules.git -b 19.0
 ```
 
 ### Langkah 2: Tambahkan ke `addons_path`
@@ -106,8 +108,10 @@ Restart service Odoo Anda.
 6. Klik tombol **Activate / Install** pada modul:
    - `Tata Kelola Wakaf - Core & Operasional` (`waqf_core`)
    - `Akuntansi Wakaf PSAK 412 (PSAK 112) & Regulasi UU 41/2004` (`l10n_id_waqf_psak112`)
+   - `Investasi & Pengelolaan Wakaf Uang (LKS-PWU & CWLS)` (`waqf_investment`)
    - `Penyaluran Manfaat Wakaf - Mauquf 'Alaih & Program Sosial` (`waqf_distribution`)
    - `Penjagaan Aset Wakaf - Manajemen Tanah, Bangunan & Sertifikasi BPN` (`waqf_asset_management`)
+   - `Kepatuhan BWI, Kompetensi SKKNI & Portal Verifikasi Wakif` (`waqf_bwi_compliance`)
 
 ---
 
@@ -115,7 +119,7 @@ Restart service Odoo Anda.
 
 Bagi lembaga Nazhir atau tim IT yang ingin men-deploy server Odoo Wakaf lengkap siap pakai (termasuk Caddy Reverse Proxy, Auto-SSL HTTPS, PostgreSQL 17/16, dan otomasi backup harian) hanya dalam 5 menit, silakan gunakan paket instalasi turnkey kami:
 
-👉 **[waqf-odoo-docker (Paket Turnkey VPS 1-Klik)](https://github.com/ridloabelian/waqf-odoo-docker)**
+👉 **[waqf-odoo-docker (Paket Turnkey VPS 1-Klik)](https://github.com/asosiasinazhir/waqf-odoo-docker)**
 
 ---
 
